@@ -1449,31 +1449,42 @@
       const err = document.getElementById('loginError');
       const saved = localStorage.getItem('pos_aviation_biometric_user') || localStorage.getItem('pos_aviation_remembered_user');
       if (!saved) {
-        err.textContent = 'Sila log masuk menggunakan emel & kata laluan sekurang-kurangnya sekali dahulu untuk mengaktifkan biometrik pada peranti ini.';
+        err.textContent = 'Sila log masuk menggunakan emel & kata laluan sekali dahulu untuk mengaktifkan biometrik pada peranti ini.';
         err.classList.remove('hidden');
         return;
       }
-      err.classList.add('hidden');
-      currentUser = JSON.parse(saved);
-      applyLoggedInSession(currentUser);
-    }
 
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem('pos_aviation_remembered_user');
-      document.getElementById('loginPassword').value = '';
-      document.getElementById('loginModal').classList.remove('hidden');
-    }
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        err.textContent = 'Pelayar ini tidak menyokong pengesahan cap jari / Face ID.';
+        err.classList.remove('hidden');
+        return;
+      }
 
-    async function loadRecordsFromSheet() {
-      if (!APPS_SCRIPT_URL || !currentUser) return;
-      const result = await callAppsScript({ action: 'getRecords', userEmail: currentUser.email });
-      if (result && result.ok && Array.isArray(result.records)) {
-        caseRecords = result.records;
-        document.getElementById('recordCountBadge').textContent = caseRecords.length;
-        document.getElementById('totalRecordsText').textContent = caseRecords.length;
-        renderRecordsTable();
-        checkApprovedPopups();
+      try {
+        err.classList.add('hidden');
+        const userObj = JSON.parse(saved);
+        const challenge = new Uint8Array(32);
+        window.crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        window.crypto.getRandomValues(userId);
+
+        // Panggil pengimbas cap jari / Face ID sebenar pada peranti
+        await navigator.credentials.create({
+          publicKey: {
+            challenge: challenge,
+            rp: { name: 'POS Aviation Tatatertib', id: window.location.hostname },
+            user: { id: userId, name: userObj.email, displayName: userObj.name || userObj.email },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+
+        currentUser = userObj;
+        applyLoggedInSession(currentUser);
+      } catch (e) {
+        err.textContent = 'Pengesahan cap jari / Face ID dibatalkan atau tidak disokong pada peranti ini.';
+        err.classList.remove('hidden');
       }
     }
 
