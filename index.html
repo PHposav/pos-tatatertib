@@ -339,6 +339,14 @@
             → Issue Reminder
           </button>
         </div>
+        <div id="userRequestApprovalBox" class="hidden flex gap-2 pt-1">
+          <button type="button" onclick="requestActionApproval('WL')" class="flex-1 py-2 bg-[#0b3a78] hover:bg-blue-900 text-white rounded-lg text-[11px] font-bold transition">
+            Mohon Kelulusan WL
+          </button>
+          <button type="button" onclick="requestActionApproval('RL')" class="flex-1 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold transition">
+            Mohon Kelulusan RL
+          </button>
+        </div>
       </div>
 
       <!-- 2. Maklumat Surat & Pekerja -->
@@ -351,85 +359,80 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblDate" class="block text-xs font-semibold text-slate-600 mb-1">Letter Date (Auto-Format)</label>
-            <input type="date" id="inputDate" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="date" id="inputDate" onchange="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
           </div>
           <div>
             <label id="lblRef" class="block text-xs font-semibold text-slate-600 mb-1">Ref. No. (Auto)</label>
-            <input type="text" id="inputRef" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 font-mono font-semibold outline-none" />
+            <input type="text" id="inputRef" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 font-mono focus:ring-2 focus:ring-blue-500 outline-none" placeholder="PH/IR/26-0000-00000" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
             <label id="lblName" class="block text-xs font-semibold text-slate-600 mb-1">Employee Full Name</label>
-            <input type="text" id="inputName" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="cth: Ahmad Bin Ali" />
+            <input type="text" id="inputName" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. Ahmad Bin Ali" />
           </div>
           <div>
             <label id="lblShortName" class="block text-xs font-semibold text-slate-600 mb-1">First Name (Auto)</label>
-            <input type="text" id="inputShortName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 outline-none" />
+            <input type="text" id="inputShortName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblStaffNo" class="block text-xs font-semibold text-slate-600 mb-1">Staff No.</label>
-            <input type="text" id="inputStaffNo" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="cth: 01112032" />
+            <input type="text" id="inputStaffNo" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 01112032" />
           </div>
           <div>
             <label id="lblDept" class="block text-xs font-semibold text-slate-600 mb-1">Department</label>
-            <input type="text" id="inputDepartment" value="Passenger Handling" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" id="inputDepartment" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Passenger Handling" />
           </div>
         </div>
 
         <div>
           <label id="lblPosition" class="block text-xs font-semibold text-slate-600 mb-1">Position (Authority Limit)</label>
-          <select id="inputPosition" onchange="handlePositionChange()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+          <select id="inputPosition" onchange="handlePositionChange()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 outline-none">
             <option value="Passenger Service Officer">Passenger Service Officer</option>
             <option value="Senior Passenger Service Officer">Senior Passenger Service Officer</option>
             <option value="Passenger Service Supervisor">Passenger Service Supervisor</option>
-            <option value="Customer Service Manager">Customer Service Manager</option>
+            <option value="Passenger Service Executive">Passenger Service Executive</option>
             <option value="Duty Manager">Duty Manager</option>
-            <option value="Assistant Manager">Assistant Manager</option>
             <option value="Manager">Manager</option>
           </select>
           <div id="positionIssuerAlert" class="hidden mt-1.5 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
-            Jawatan ini memerlukan tandatangan <strong>Head of Passenger Services</strong> (Azizam Bin Mohamed Yusop).
+            Jawatan ini memerlukan tandatangan <strong>Head of Passenger Services (En. Azizam Bin Mohamed Yusop)</strong>. Pengeluar telah ditetapkan secara automatik.
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblCc" class="block text-xs font-semibold text-slate-600 mb-1">Cc (By Issuer)</label>
-            <select id="inputCc" onchange="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-              <option value="Head of Passenger Services">Head of Passenger Services</option>
-              <option value="Head of Operations">Head of Operations</option>
-            </select>
+            <input type="text" id="inputCc" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Head of Passenger Services" />
           </div>
           <div>
             <label id="lblFrom" class="block text-xs font-semibold text-slate-600 mb-1">From (WL/RL)</label>
-            <input type="text" id="inputFrom" value="Executive Support, Passenger Handling" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" id="inputFrom" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Executive Support, Passenger Handling" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label id="lblOffence" class="block text-xs font-semibold text-slate-600 mb-1">Offence No. (WL/RL)</label>
-            <select id="inputOffenceCount" onchange="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            <select id="inputOffenceCount" onchange="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 outline-none">
               <option value="1st">1st</option>
               <option value="2nd">2nd</option>
               <option value="3rd">3rd</option>
-              <option value="final">Final</option>
+              <option value="Final">Final</option>
             </select>
           </div>
           <div>
             <label id="lblDays" class="block text-xs font-semibold text-slate-600 mb-1">Reply Period (SCL)</label>
-            <input type="text" id="inputDays" value="three (03) days" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" id="inputDays" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="three (03) days" />
           </div>
-        </div>
-
-        <div>
-          <label id="lblSk" class="block text-xs font-semibold text-slate-600 mb-1">Sk. / Copy To (SCL)</label>
-          <input type="text" id="inputSk" value="Head of Passenger Services / Head of Operations" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+          <div>
+            <label id="lblSk" class="block text-xs font-semibold text-slate-600 mb-1">Sk. / Copy To (SCL)</label>
+            <input type="text" id="inputSk" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Head of People Operation / Personal File" />
+          </div>
         </div>
       </div>
 
@@ -685,6 +688,47 @@
     </div>
   </div>
 
+  <!-- Approver Decision Modal (Dibuka melalui link ?approve=REF) -->
+  <div id="approverModal" class="hidden fixed inset-0 z-[115] bg-black/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-[#0b3a78]">Kelulusan Pengeluaran Action Letter</h2>
+        <p class="text-xs text-slate-500 mt-1">Semak butiran kes dan buat keputusan untuk meluluskan atau menolak pengeluaran surat tindakan.</p>
+      </div>
+      <div id="approverCaseDetails" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1"></div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Nota / Ulasan Approver (Pilihan)</label>
+        <textarea id="approverNoteInput" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none" placeholder="cth: Diluluskan untuk Warning Letter pertama."></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="submitApproverDecision('APPROVE')" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+          Luluskan (Approve)
+        </button>
+        <button type="button" onclick="submitApproverDecision('REJECT')" class="py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition">
+          Tolak (Reject)
+        </button>
+      </div>
+      <div id="approverResultMsg" class="hidden text-xs font-semibold text-center p-2 rounded-lg"></div>
+    </div>
+  </div>
+
+  <!-- Approved Pop-up Notification for USER (Auto-muncul bila HOD/Azizam dah luluskan) -->
+  <div id="approvedPopupModal" class="hidden fixed inset-0 z-[116] bg-black/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 text-center">
+      <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+      <h2 class="text-lg font-extrabold text-slate-900">Action Letter Diluluskan!</h2>
+      <p id="approvedPopupText" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex gap-2">
+        <button type="button" id="btnProceedIssueApproved" class="flex-1 py-2.5 bg-[#0b3a78] hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition">
+          Terus Issue Action Letter
+        </button>
+        <button type="button" onclick="document.getElementById('approvedPopupModal').classList.add('hidden')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // URL Google Apps Script Web App anda (/exec)
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysXvoZEVfF9EH6DvPTKZ9sYHVcIioNSimfvcwkPW9MvGp-gsfXebBpTN99KI6e6nju9g/exec';
@@ -806,6 +850,9 @@
     let allowedUsers = [];
     let currentUser = null;
     let linkedSclRef = '';
+    let pendingApprovalRef = '';
+    let pendingApprovalType = 'WL';
+    let shownApprovedRefs = new Set();
 
     // Plain Text Header (No logo colors)
     const POS_LOGO_SVG = `
@@ -1335,10 +1382,92 @@
       document.getElementById('btn-rl').disabled = isUserOnly;
       document.getElementById('btn-wl').style.opacity = isUserOnly ? '0.45' : '1';
       document.getElementById('btn-rl').style.opacity = isUserOnly ? '0.45' : '1';
+      document.getElementById('btnQuickWL').classList.toggle('hidden', isUserOnly);
+      document.getElementById('btnQuickRL').classList.toggle('hidden', isUserOnly);
+      document.getElementById('userRequestApprovalBox').classList.toggle('hidden', !isUserOnly);
       document.getElementById('roleActionNote').classList.toggle('hidden', !isUserOnly);
       if (isUserOnly) setLetterType('SCL');
       if (APPS_SCRIPT_URL) loadRecordsFromSheet();
       setTimeout(setupIssuerSignatureCanvas, 100);
+    }
+
+    async function requestActionApproval(targetType) {
+      if (!currentUser) return;
+      await saveCurrentRecord(false);
+      const ref = document.getElementById('inputRef').value || '';
+      const baseUrl = window.location.href.split('?')[0];
+      const res = await callAppsScript({
+        action: 'requestApproval',
+        ref,
+        targetType,
+        userEmail: currentUser.email,
+        appUrl: baseUrl
+      });
+      if (res && res.ok) {
+        let toast = document.getElementById('saveToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'saveToast';
+          toast.className = 'no-print fixed bottom-5 right-5 z-[120] bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl transition';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = `Permohonan kelulusan ${targetType} telah dihantar kepada Approver!`;
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 3500);
+        await loadRecordsFromSheet();
+      }
+    }
+
+    async function submitApproverDecision(decision) {
+      const note = (document.getElementById('approverNoteInput').value || '').trim();
+      const msg = document.getElementById('approverResultMsg');
+      const res = await callAppsScript({
+        action: 'approveAction',
+        ref: pendingApprovalRef,
+        decision,
+        approverEmail: currentUser ? currentUser.email : 'APPROVER',
+        note
+      });
+      if (res && res.ok) {
+        msg.textContent = decision === 'APPROVE'
+          ? 'Permohonan berjaya DILULUSKAN! Pemohon telah dimaklumkan.'
+          : 'Permohonan telah DITOLAK.';
+        msg.className = `text-xs font-semibold text-center p-2 rounded-lg ${decision === 'APPROVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`;
+        msg.classList.remove('hidden');
+      } else {
+        msg.textContent = res?.error || 'Gagal menyimpan keputusan.';
+        msg.className = 'text-xs font-semibold text-center p-2 rounded-lg bg-red-50 text-red-700';
+        msg.classList.remove('hidden');
+      }
+    }
+
+    function checkApprovedPopups() {
+      if (!currentUser || currentUser.role !== 'USER') return;
+      const approved = caseRecords.find(r =>
+        String(r.status || '').startsWith('Diluluskan (') &&
+        r.issuedBy === currentUser.email &&
+        !shownApprovedRefs.has(r.ref + '|' + r.status)
+      );
+      if (!approved) return;
+      shownApprovedRefs.add(approved.ref + '|' + approved.status);
+      const targetType = String(approved.status).includes('(RL)') ? 'RL' : 'WL';
+      const idx = caseRecords.indexOf(approved);
+      document.getElementById('approvedPopupText').textContent =
+        `Approver telah meluluskan pengeluaran ${targetType === 'WL' ? 'Warning Letter (WL)' : 'Reminder Letter (RL)'} bagi kes ${approved.name} (No. Ruj: ${approved.ref}).`;
+      document.getElementById('btnProceedIssueApproved').onclick = () => {
+        document.getElementById('approvedPopupModal').classList.add('hidden');
+        // Benarkan USER issue surat yang telah diluluskan ini
+        document.getElementById('inputName').value = approved.name || '';
+        document.getElementById('inputStaffNo').value = approved.staffNo || '';
+        document.getElementById('inputDepartment').value = approved.department || '';
+        autoUpdateDerivedFields();
+        linkedSclRef = approved.ref || '';
+        document.getElementById('linkedSclRefText').textContent = linkedSclRef;
+        document.getElementById('linkedSclBanner').classList.remove('hidden');
+        currentType = targetType;
+        renderPreview();
+      };
+      document.getElementById('approvedPopupModal').classList.remove('hidden');
     }
 
     async function handleLogin() {
@@ -1471,6 +1600,7 @@
         document.getElementById('recordCountBadge').textContent = caseRecords.length;
         document.getElementById('totalRecordsText').textContent = caseRecords.length;
         renderRecordsTable();
+        checkApprovedPopups();
       }
     }
 
@@ -1510,38 +1640,21 @@
     function copyStaffShareLink() {
       const input = document.getElementById('staffShareUrlInput');
       if (!input) return;
-      navigator.clipboard.writeText(input.value).then(() => {
-        const fb = document.getElementById('copyStaffFeedback');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => {});
+      }
+      const fb = document.getElementById('copyStaffFeedback');
+      if (fb) {
         fb.classList.remove('hidden');
         setTimeout(() => fb.classList.add('hidden'), 2500);
-      });
-    }
-
-    function toggleStaffMode() {
-      isStaffMode = !isStaffMode;
-      document.body.classList.toggle('staff-mode', isStaffMode);
-      if (isStaffMode) setTimeout(setupStaffSignatureCanvas, 100);
-    }
-
-    function shareToStaff(channel) {
-      const ref = document.getElementById('inputRef').value || '-';
-      const name = document.getElementById('inputName').value || 'Pekerja';
-      const phone = (document.getElementById('staffPhoneInput')?.value || '').replace(/[^0-9]/g, '');
-      const email = (document.getElementById('staffEmailInput')?.value || '').trim();
-      const baseUrl = window.location.href.split('?')[0];
-      const url = `${baseUrl}?ref=${encodeURIComponent(ref)}`;
-      const msg = `Salam ${name}, sila semak & lengkapkan jawapan Surat Tunjuk Sebab (No. Ruj: ${ref}) di sini: ${url}`;
-
-      if (channel === 'whatsapp' || channel === 'both') {
-        const waUrl = phone
-          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-        window.open(waUrl, '_blank');
-      }
-      if (channel === 'email' || channel === 'both') {
-        setTimeout(() => {
-          window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Surat Tatatertib: ' + ref)}&body=${encodeURIComponent(msg)}`;
-        }, channel === 'both' ? 400 : 0);
       }
     }
 
@@ -1832,6 +1945,32 @@
       // Semak jika staf buka pautan khas (?ref=...) — terus masuk Mod Staff tanpa login
       try {
         const params = new URLSearchParams(window.location.search);
+        const approveParam = params.get('approve');
+        if (approveParam && APPS_SCRIPT_URL) {
+          pendingApprovalRef = approveParam;
+          pendingApprovalType = params.get('type') || 'WL';
+          document.getElementById('loginModal').classList.add('hidden');
+          document.getElementById('currentUserBadge').textContent = 'Mod Approver (' + approveParam + ')';
+          const res = await callAppsScript({ action: 'getLetterByRef', ref: approveParam });
+          if (res && res.ok && res.record) {
+            const rec = res.record;
+            document.getElementById('inputRef').value = rec.ref || '';
+            document.getElementById('inputName').value = rec.name || '';
+            document.getElementById('inputShortName').value = extractFirstName(rec.name || '');
+            document.getElementById('inputStaffNo').value = rec.staffNo || '';
+            document.getElementById('inputDepartment').value = rec.department || '';
+            if (rec.reply) document.getElementById('staffExplanation').value = rec.reply;
+            renderPreview();
+            document.getElementById('approverCaseDetails').innerHTML = `
+              <div><strong>No. Rujukan SCL:</strong> ${escapeHtml(rec.ref)}</div>
+              <div><strong>Nama Pekerja:</strong> ${escapeHtml(rec.name)} (${escapeHtml(rec.staffNo)})</div>
+              <div><strong>Jabatan:</strong> ${escapeHtml(rec.department)}</div>
+              <div><strong>Dimohon:</strong> ${escapeHtml(pendingApprovalType === 'WL' ? 'Warning Letter (WL)' : 'Reminder Letter (RL)')}</div>
+            `;
+            document.getElementById('approverModal').classList.remove('hidden');
+          }
+          return;
+        }
         const refParam = params.get('ref');
         if (refParam && APPS_SCRIPT_URL) {
           document.getElementById('loginModal').classList.add('hidden');
