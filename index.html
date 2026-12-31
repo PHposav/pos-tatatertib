@@ -11,7 +11,6 @@
       font-family: 'Inter', sans-serif;
     }
 
-    /* Official A4 Sheet Styling matching company letters */
     .a4-page {
       width: 210mm;
       min-height: 297mm;
@@ -72,7 +71,6 @@
       page-break-inside: avoid;
     }
 
-    /* Exact Print Rules for A4 PDF Output */
     @media print {
       @page {
         size: A4;
@@ -132,17 +130,8 @@
         page-break-after: auto;
         break-after: auto;
       }
-      body.staff-mode #staffPanel,
-      body.staff-mode #adminPanel,
-      .no-print {
-        display: none !important;
-      }
     }
 
-    /* Hide admin-only elements in Staff Mode */
-    body.staff-mode .no-staff-mode {
-      display: none !important;
-    }
     body.staff-mode #staffPanel {
       display: block !important;
     }
@@ -150,7 +139,38 @@
       display: none !important;
     }
 
-    /* Clean scrollbar */
+    @media (max-width: 1023px) {
+      .preview-wrapper {
+        justify-content: center !important;
+        padding: 8px !important;
+        overflow-x: hidden !important;
+      }
+      #letterPreview {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .a4-page {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 16px 14px !important;
+        font-size: 9pt !important;
+        box-sizing: border-box !important;
+        overflow-wrap: break-word !important;
+      }
+      .a4-page-header {
+        margin-bottom: 10px !important;
+        padding-bottom: 6px !important;
+      }
+      .a4-page-footer {
+        font-size: 7pt !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+      }
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -169,58 +189,58 @@
 </head>
 <body class="bg-[#f1f5f9] text-slate-800 min-h-screen flex flex-col antialiased">
 
-  <!-- Company Email Login Overlay (@pos.com.my) -->
-  <div id="loginModal" class="fixed inset-0 z-[100] bg-white sm:bg-gradient-to-br sm:from-[#07264f] sm:via-[#0b3a78] sm:to-[#124b96] flex items-center justify-center p-0 sm:p-4 overflow-y-auto no-print">
-    <div class="bg-white rounded-none sm:rounded-3xl shadow-none sm:shadow-2xl w-full min-h-screen sm:min-h-0 sm:max-w-md p-6 sm:p-9 flex flex-col justify-center space-y-6 border-0 sm:border sm:border-white/20">
+  <!-- Login Overlay -->
+  <div id="loginModal" class="fixed inset-0 z-[100] bg-white sm:bg-slate-900 flex items-center justify-center p-0 sm:p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-none sm:rounded-2xl shadow-none sm:shadow-2xl w-full min-h-screen sm:min-h-0 sm:max-w-md p-6 sm:p-9 flex flex-col justify-center space-y-6 border-0 sm:border sm:border-slate-200">
       <div class="flex flex-col items-center text-center">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 mb-3 shadow-sm">
-          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; color: #0f172a;">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 mb-3">
+          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; color: #0f172a;">
             POS AVIATION
           </div>
         </div>
-        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Sistem Tatatertib &amp; Surat Rasmi</h2>
+        <h2 class="text-xl font-bold text-slate-900 tracking-tight">Sistem Tatatertib &amp; Surat Rasmi</h2>
         <p class="text-xs text-slate-500 mt-1.5">Log masuk menggunakan emel rasmi syarikat <strong>@pos.com.my</strong></p>
       </div>
 
       <div class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">Emel Syarikat (Outlook)</label>
-          <input type="email" id="loginEmail" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#0b3a78] focus:border-[#0b3a78] outline-none transition" placeholder="nama@pos.com.my" onkeydown="if(event.key==='Enter') handleLogin()" />
+          <input type="email" id="loginEmail" class="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition" placeholder="nama@pos.com.my" onkeydown="if(event.key==='Enter') handleLogin()" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Laluan</label>
-          <input type="password" id="loginPassword" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#0b3a78] focus:border-[#0b3a78] outline-none transition" placeholder="Masukkan kata laluan" onkeydown="if(event.key==='Enter') handleLogin()" />
+          <input type="password" id="loginPassword" class="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition" placeholder="Masukkan kata laluan" onkeydown="if(event.key==='Enter') handleLogin()" />
         </div>
         <div class="flex items-center justify-between text-xs text-slate-600">
           <label class="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" id="rememberDevice" class="rounded border-slate-300 text-[#0b3a78] focus:ring-[#0b3a78]" checked />
+            <input type="checkbox" id="rememberDevice" class="rounded border-slate-300 text-slate-900 focus:ring-slate-900" checked />
             <span>Ingat peranti ini</span>
           </label>
         </div>
-        <div id="loginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 font-medium"></div>
-        <button type="button" onclick="handleLogin()" class="w-full py-3 bg-[#0b3a78] hover:bg-[#082d5e] text-white text-sm font-bold rounded-xl shadow transition">
+        <div id="loginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 font-medium"></div>
+        <button type="button" onclick="handleLogin()" class="w-full py-2.5 bg-[#0f172a] hover:bg-slate-800 text-white text-sm font-semibold rounded-lg shadow transition">
           Log Masuk ke Sistem
         </button>
 
         <div class="relative flex items-center py-1">
           <div class="flex-grow border-t border-slate-200"></div>
-          <span class="flex-shrink mx-3 text-[11px] font-semibold text-slate-400 uppercase">Atau guna Biometrik</span>
+          <span class="flex-shrink mx-3 text-[11px] font-medium text-slate-400 uppercase">Atau</span>
           <div class="flex-grow border-t border-slate-200"></div>
         </div>
 
-        <button type="button" id="btnBiometricLogin" onclick="handleBiometricLogin()" class="w-full py-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-300 hover:border-[#0b3a78] text-slate-700 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-2">
-          <span>Log Masuk dengan Cap Jari / Biometrik</span>
+        <button type="button" id="btnBiometricLogin" onclick="handleBiometricLogin()" class="w-full py-2.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">
+          Log Masuk dengan Cap Jari / Biometrik
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Change Password Modal (Wajib tukar jika guna Posaviation@26) -->
+  <!-- Change Password Modal -->
   <div id="changePasswordModal" class="hidden fixed inset-0 z-[110] bg-black/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 space-y-4">
       <div>
-        <h2 class="text-lg font-extrabold text-[#0b3a78]">Tukar Kata Laluan Anda</h2>
-        <p class="text-xs text-slate-500 mt-1">Untuk keselamatan akaun, sila tukar kata laluan sementara (<strong>Posaviation@26</strong>) kepada kata laluan pilihan anda sendiri.</p>
+        <h2 class="text-base font-bold text-slate-900">Tukar Kata Laluan Anda</h2>
+        <p class="text-xs text-slate-500 mt-1">Sila tukar kata laluan sementara (<strong>Posaviation@26</strong>) kepada kata laluan pilihan anda sendiri.</p>
       </div>
       <div class="space-y-3">
         <div>
@@ -235,61 +255,59 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1">Sahkan Kata Laluan Baharu</label>
           <input type="password" id="cpConfirmPassword" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none" placeholder="Taip semula kata laluan baharu" />
         </div>
-        <div id="cpError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 font-medium"></div>
-        <button type="button" onclick="submitChangePassword()" class="w-full py-2.5 bg-[#0b3a78] hover:bg-[#082d5e] text-white text-sm font-bold rounded-xl shadow transition">
+        <div id="cpError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5"></div>
+        <button type="button" onclick="submitChangePassword()" class="w-full py-2.5 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
           Simpan Kata Laluan Baharu
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="no-print bg-[#0b3a78] text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <!-- Top Navigation Header -->
+  <header class="no-print bg-[#0f172a] text-white border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <div class="bg-white rounded-lg px-2.5 py-1 shadow-sm flex items-center">
-          <div style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; color: #0f172a;">
-            POS AVIATION
-          </div>
+        <div class="bg-white text-slate-900 font-extrabold text-xs px-2.5 py-1.5 rounded-md tracking-wide leading-tight">
+          POS AVIATION
         </div>
         <div>
-          <h1 class="text-sm font-extrabold tracking-tight leading-tight">Penjana Surat Tatatertib</h1>
-          <div id="currentUserBadge" class="text-[11px] text-blue-200 font-medium">Memuatkan sesi...</div>
+          <h1 class="text-sm font-semibold tracking-tight leading-tight text-white">Penjana Surat Tatatertib</h1>
+          <div id="currentUserBadge" class="text-[11px] text-slate-400 font-normal">Memuatkan sesi...</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="inputLang" onchange="updateLanguageUI(); renderPreview();" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/25 outline-none cursor-pointer">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <select id="inputLang" onchange="updateLanguageUI(); renderPreview();" class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 outline-none cursor-pointer">
           <option value="EN" class="text-slate-900">EN</option>
           <option value="BM" class="text-slate-900">BM</option>
         </select>
 
-        <button type="button" id="btnToggleAccess" onclick="toggleAccessModal()" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/20 transition">
+        <button type="button" id="btnToggleAccess" onclick="toggleAccessModal()" class="hidden px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition">
           Manage Access
         </button>
 
-        <button type="button" onclick="toggleRecordsModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5">
+        <button type="button" onclick="toggleRecordsModal()" class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
           <span id="lblRecordsBtn">Case Records</span>
-          <span id="recordCountBadge" class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          <span id="recordCountBadge" class="bg-white text-slate-900 text-[10px] font-bold px-1.5 py-0.5 rounded">0</span>
         </button>
 
-        <button type="button" id="btnSaveRecordTop" onclick="saveCurrentRecord(false)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+        <button type="button" id="btnSaveRecordTop" onclick="saveCurrentRecord(false)" class="px-3 py-1.5 rounded-md bg-[#0b3a78] hover:bg-[#082d5e] text-white text-xs font-medium border border-blue-800 transition">
           Save Record
         </button>
 
-        <button type="button" id="btnToggleStaffMode" onclick="openSendToStaffModal()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold shadow transition">
+        <button type="button" id="btnToggleStaffMode" onclick="openSendToStaffModal()" class="px-3 py-1.5 rounded-md bg-white hover:bg-slate-100 text-slate-900 text-xs font-semibold transition">
           Send to Staff
         </button>
 
-        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[#d91f26] hover:bg-red-700 text-white text-xs font-bold shadow transition">
-          Print / Save PDF
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium border border-slate-600 transition">
+          Print / PDF
         </button>
 
-        <button type="button" id="btnSampleTop" onclick="resetToSample()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition">
-          Load Sample
+        <button type="button" id="btnSampleTop" onclick="resetToSample()" class="px-2.5 py-1.5 rounded-md bg-transparent hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700 transition">
+          Sample
         </button>
 
-        <button type="button" id="btnLogoutTop" onclick="logoutUser()" class="px-3 py-1.5 rounded-lg bg-slate-900/40 hover:bg-slate-900/60 text-white text-xs font-semibold border border-white/20 transition">
+        <button type="button" id="btnLogoutTop" onclick="logoutUser()" class="px-2.5 py-1.5 rounded-md bg-transparent hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700 transition">
           Logout
         </button>
       </div>
@@ -300,125 +318,134 @@
   <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- LEFT PANEL: Admin / Supervisor Builder -->
-    <section id="adminPanel" class="no-print lg:col-span-5 bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-6 overflow-y-auto lg:max-h-[calc(100vh-92px)] space-y-5">
+    <section id="adminPanel" class="no-print lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 overflow-y-auto lg:max-h-[calc(100vh-84px)] space-y-6">
 
-      <!-- Linked SCL Banner (for WL/RL follow-up) -->
-      <div id="linkedSclBanner" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+      <!-- Linked SCL Banner -->
+      <div id="linkedSclBanner" class="hidden bg-slate-50 border border-slate-300 rounded-lg p-3 flex items-center justify-between gap-2 text-xs">
         <div>
-          <span class="font-bold text-[#0b3a78]">Pautan Kes SCL:</span>
-          <span id="linkedSclRefText" class="font-mono font-semibold text-slate-800 ml-1">-</span>
+          <span class="font-semibold text-slate-900">Pautan Kes SCL:</span>
+          <span id="linkedSclRefText" class="font-mono font-semibold text-slate-700 ml-1">-</span>
         </div>
-        <button type="button" onclick="clearLinkedScl()" class="text-red-600 hover:underline font-bold">Padam</button>
+        <button type="button" onclick="clearLinkedScl()" class="text-slate-600 hover:text-slate-900 underline font-medium">Padam</button>
       </div>
 
-      <!-- 1. Jenis Surat -->
-      <div class="space-y-2.5">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0b3a78] border-b border-slate-200 pb-1.5 flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-[#0b3a78] text-white inline-flex items-center justify-center text-[10px]">1</span>
-          <span id="lblStep1">Select Letter Type</span>
+      <!-- 1. Select Letter Type -->
+      <div class="space-y-3">
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+          <span id="lblStep1">1. Select Letter Type</span>
         </h2>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" id="btn-scl" onclick="setLetterType('SCL')" class="letter-type-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-[#0b3a78] text-white border-[#0b3a78] shadow-sm">
-            SCL (Show Cause)
+          <button type="button" id="btn-scl" onclick="setLetterType('SCL')" class="letter-type-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-[#0f172a] text-white border-[#0f172a]">
+            SCL
           </button>
-          <button type="button" id="btn-wl" onclick="setLetterType('WL')" class="letter-type-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+          <button type="button" id="btn-wl" onclick="setLetterType('WL')" class="letter-type-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
             Warning Letter
           </button>
-          <button type="button" id="btn-rl" onclick="setLetterType('RL')" class="letter-type-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">
+          <button type="button" id="btn-rl" onclick="setLetterType('RL')" class="letter-type-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
             Reminder Letter
           </button>
         </div>
-        <div id="roleActionNote" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
+        <div id="roleActionNote" class="hidden text-[11px] text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
           Akaun <strong>USER</strong> hanya dibenarkan mengeluarkan <strong>Show Cause Letter (SCL)</strong>.
         </div>
         <div class="flex gap-2">
-          <button type="button" id="btnQuickWL" onclick="issueFollowUpFromCurrent('WL')" class="flex-1 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-[11px] font-bold transition">
+          <button type="button" id="btnQuickWL" onclick="issueFollowUpFromCurrent('WL')" class="flex-1 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-medium transition">
             → Issue Warning
           </button>
-          <button type="button" id="btnQuickRL" onclick="issueFollowUpFromCurrent('RL')" class="flex-1 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 rounded-lg text-[11px] font-bold transition">
+          <button type="button" id="btnQuickRL" onclick="issueFollowUpFromCurrent('RL')" class="flex-1 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-[11px] font-medium transition">
             → Issue Reminder
           </button>
         </div>
         <div id="userRequestApprovalBox" class="hidden flex gap-2 pt-1">
-          <button type="button" onclick="requestActionApproval('WL')" class="flex-1 py-2 bg-[#0b3a78] hover:bg-blue-900 text-white rounded-lg text-[11px] font-bold transition">
+          <button type="button" onclick="requestActionApproval('WL')" class="flex-1 py-2 bg-[#0f172a] hover:bg-slate-800 text-white rounded-lg text-[11px] font-semibold transition">
             Mohon Kelulusan WL
           </button>
-          <button type="button" onclick="requestActionApproval('RL')" class="flex-1 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold transition">
+          <button type="button" onclick="requestActionApproval('RL')" class="flex-1 py-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-semibold transition">
             Mohon Kelulusan RL
           </button>
         </div>
       </div>
 
-      <!-- 2. Maklumat Surat & Pekerja -->
+      <!-- 2. Letter & Employee Details -->
       <div class="space-y-3">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0b3a78] border-b border-slate-200 pb-1.5 flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-[#0b3a78] text-white inline-flex items-center justify-center text-[10px]">2</span>
-          <span id="lblStep2">Letter &amp; Employee Details</span>
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+          <span id="lblStep2">2. Letter &amp; Employee Details</span>
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblDate" class="block text-xs font-semibold text-slate-600 mb-1">Letter Date (Auto-Format)</label>
-            <input type="date" id="inputDate" onchange="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="date" id="inputDate" onchange="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" />
           </div>
           <div>
             <label id="lblRef" class="block text-xs font-semibold text-slate-600 mb-1">Ref. No. (Auto)</label>
-            <input type="text" id="inputRef" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 font-mono focus:ring-2 focus:ring-blue-500 outline-none" placeholder="PH/IR/26-0000-00000" />
+            <input type="text" id="inputRef" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 font-mono focus:ring-2 focus:ring-slate-900 outline-none" placeholder="PH/IR/26-0000-00000" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label id="lblName" class="block text-xs font-semibold text-slate-600 mb-1">Employee Full Name</label>
-            <input type="text" id="inputName" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. Ahmad Bin Ali" />
+            <input type="text" id="inputName" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" placeholder="e.g. Ahmad Bin Ali" />
           </div>
           <div>
             <label id="lblShortName" class="block text-xs font-semibold text-slate-600 mb-1">First Name (Auto)</label>
-            <input type="text" id="inputShortName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" id="inputShortName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-slate-900 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblStaffNo" class="block text-xs font-semibold text-slate-600 mb-1">Staff No.</label>
-            <input type="text" id="inputStaffNo" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 01112032" />
+            <input type="text" id="inputStaffNo" oninput="autoUpdateDerivedFields()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" placeholder="e.g. 01112032" />
           </div>
           <div>
             <label id="lblDept" class="block text-xs font-semibold text-slate-600 mb-1">Department</label>
-            <input type="text" id="inputDepartment" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Passenger Handling" />
+            <input type="text" id="inputDepartment" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" value="Passenger Handling" />
           </div>
         </div>
 
         <div>
-          <label id="lblPosition" class="block text-xs font-semibold text-slate-600 mb-1">Position (Authority Limit)</label>
-          <select id="inputPosition" onchange="handlePositionChange()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-            <option value="Passenger Service Officer">Passenger Service Officer</option>
-            <option value="Senior Passenger Service Officer">Senior Passenger Service Officer</option>
-            <option value="Passenger Service Supervisor">Passenger Service Supervisor</option>
-            <option value="Passenger Service Executive">Passenger Service Executive</option>
-            <option value="Duty Manager">Duty Manager</option>
-            <option value="Manager">Manager</option>
-          </select>
-          <div id="positionIssuerAlert" class="hidden mt-1.5 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
-            Jawatan ini memerlukan tandatangan <strong>Head of Passenger Services (En. Azizam Bin Mohamed Yusop)</strong>. Pengeluar telah ditetapkan secara automatik.
+          <label id="lblPosition" class="block text-xs font-semibold text-slate-600 mb-1">Position (Pilih atau Taip Manual)</label>
+          <input type="text" id="inputPosition" list="positionSuggestions" value="Passenger Service Officer" oninput="handlePositionChange()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-slate-900 outline-none" placeholder="Pilih dari senarai atau taip jawatan..." />
+          <datalist id="positionSuggestions">
+            <option value="Passenger Service Officer"></option>
+            <option value="Senior Passenger Service Officer"></option>
+            <option value="Passenger Service Supervisor"></option>
+            <option value="Customer Service Manager"></option>
+            <option value="Flight Manager"></option>
+            <option value="Executive Support"></option>
+            <option value="Executive"></option>
+            <option value="Duty Manager"></option>
+            <option value="Operations Officer"></option>
+            <option value="Ramp Supervisor"></option>
+            <option value="Cargo Supervisor"></option>
+            <option value="Loadmaster"></option>
+            <option value="Technician"></option>
+            <option value="Engineer"></option>
+            <option value="Manager"></option>
+            <option value="Head of Department"></option>
+          </datalist>
+          <div id="positionIssuerAlert" class="hidden mt-1.5 text-[11px] text-slate-700 bg-slate-100 border border-slate-300 rounded-lg p-2">
+            Jawatan ini memerlukan tandatangan <strong>Head of Passenger Services / HOD</strong>. Pengeluar telah ditetapkan secara automatik.
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblCc" class="block text-xs font-semibold text-slate-600 mb-1">Cc (By Issuer)</label>
-            <input type="text" id="inputCc" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Head of Passenger Services" />
+            <input type="text" id="inputCc" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" value="Head of Passenger Services" />
           </div>
           <div>
             <label id="lblFrom" class="block text-xs font-semibold text-slate-600 mb-1">From (WL/RL)</label>
-            <input type="text" id="inputFrom" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Executive Support, Passenger Handling" />
+            <input type="text" id="inputFrom" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" value="Executive Support, Passenger Handling" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label id="lblOffence" class="block text-xs font-semibold text-slate-600 mb-1">Offence No. (WL/RL)</label>
-            <select id="inputOffenceCount" onchange="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <select id="inputOffenceCount" onchange="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-slate-900 outline-none">
               <option value="1st">1st</option>
               <option value="2nd">2nd</option>
               <option value="3rd">3rd</option>
@@ -427,50 +454,47 @@
           </div>
           <div>
             <label id="lblDays" class="block text-xs font-semibold text-slate-600 mb-1">Reply Period (SCL)</label>
-            <input type="text" id="inputDays" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="three (03) days" />
+            <input type="text" id="inputDays" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" value="three (03) days" />
           </div>
           <div>
             <label id="lblSk" class="block text-xs font-semibold text-slate-600 mb-1">Sk. / Copy To (SCL)</label>
-            <input type="text" id="inputSk" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" value="Head of People Operation / Personal File" />
+            <input type="text" id="inputSk" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" value="Head of People Operation / Personal File" />
           </div>
         </div>
       </div>
 
-      <!-- 3. Keterangan Kes / Allegation -->
+      <!-- 3. Allegation -->
       <div class="space-y-2">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0b3a78] border-b border-slate-200 pb-1.5 flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-[#0b3a78] text-white inline-flex items-center justify-center text-[10px]">3</span>
-          <span id="lblStep3">Case Details / Allegation</span>
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+          <span id="lblStep3">3. Case Details / Allegation</span>
         </h2>
-        <textarea id="inputAllegation" rows="6" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none leading-relaxed" placeholder="Enter allegation details. Separate paragraphs with a blank line."></textarea>
+        <textarea id="inputAllegation" rows="5" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none leading-relaxed" placeholder="Enter allegation details. Separate paragraphs with a blank line."></textarea>
       </div>
 
-      <!-- 4. Senarai Kesalahan Lampiran D (Dropdown Multi-Select) -->
+      <!-- 4. Misconduct List -->
       <div class="space-y-2.5">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0b3a78] border-b border-slate-200 pb-1.5 flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-[#0b3a78] text-white inline-flex items-center justify-center text-[10px]">4</span>
-          <span id="lblStep4">Misconduct List — Appendix D (No 1–95)</span>
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+          <span id="lblStep4">4. Misconduct List — Appendix D (No 1–95)</span>
         </h2>
         <p id="lblMisconductHint" class="text-[11px] text-slate-500">Select one or more offences (click to add immediately):</p>
         <div class="space-y-2">
-          <select id="misconductDropdown" onchange="addSelectedMisconduct()" class="w-full px-3 py-2.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white"></select>
-          <button type="button" id="btnAddMisconduct" onclick="addSelectedMisconduct()" class="w-full py-2 bg-[#0b3a78] hover:bg-blue-900 text-white text-xs font-bold rounded-lg shadow transition">
+          <select id="misconductDropdown" onchange="addSelectedMisconduct()" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none bg-white"></select>
+          <button type="button" id="btnAddMisconduct" onclick="addSelectedMisconduct()" class="w-full py-2 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
             + Add Offence to Letter
           </button>
         </div>
         <div id="selectedMisconductList" class="space-y-1.5 max-h-44 overflow-y-auto pt-1"></div>
       </div>
 
-      <!-- 5. Tandatangan, Cop & Pengeluar Surat -->
+      <!-- 5. Signature, Stamp & Issuer -->
       <div class="space-y-3">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0b3a78] border-b border-slate-200 pb-1.5 flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-[#0b3a78] text-white inline-flex items-center justify-center text-[10px]">5</span>
-          <span id="lblStep5">Signature, Stamp &amp; Issuer</span>
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">
+          <span id="lblStep5">5. Signature, Stamp &amp; Issuer</span>
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label id="lblIssuerPreset" class="block text-xs font-semibold text-slate-600 mb-1">Select Letter Issuer</label>
-            <select id="inputIssuerPreset" onchange="applyIssuerPreset()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+            <select id="inputIssuerPreset" onchange="applyIssuerPreset()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none bg-white">
               <option value="exec">Executive Support, Passenger Handling</option>
               <option value="azizam">Azizam Bin Mohamed Yusop (Head of Passenger Services)</option>
               <option value="manual">Manual (Custom / Replacement)</option>
@@ -478,53 +502,53 @@
           </div>
           <div>
             <label id="lblIssuerTitle" class="block text-xs font-semibold text-slate-600 mb-1">Issuer Position</label>
-            <input type="text" id="inputIssuerTitle" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <input type="text" id="inputIssuerTitle" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" />
           </div>
         </div>
         <div>
           <label id="lblIssuerName" class="block text-xs font-semibold text-slate-600 mb-1">Issuer Name</label>
-          <input type="text" id="inputIssuerName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none" />
+          <input type="text" id="inputIssuerName" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="block text-xs font-semibold text-slate-600">Tandatangan Pengeluar</label>
-              <button type="button" onclick="clearIssuerSignature()" class="text-[11px] text-red-600 hover:underline font-semibold">Padam</button>
+              <button type="button" onclick="clearIssuerSignature()" class="text-[11px] text-slate-600 hover:underline font-medium">Padam</button>
             </div>
-            <canvas id="issuerSigCanvas" class="w-full h-24 border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
-            <label class="inline-block mt-1 text-[11px] text-blue-700 hover:underline cursor-pointer font-semibold">
+            <canvas id="issuerSigCanvas" class="w-full h-24 border border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
+            <label class="inline-block mt-1 text-[11px] text-slate-700 hover:underline cursor-pointer font-medium">
               Muat Naik Gambar Sign
               <input type="file" accept="image/*" class="hidden" onchange="uploadIssuerSigImage(event)" />
             </label>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Cop / Stamp Syarikat</label>
-            <div class="border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 h-24 flex flex-col items-center justify-center p-2 text-center">
+            <div class="border border-dashed border-slate-300 rounded-lg bg-slate-50 h-24 flex flex-col items-center justify-center p-2 text-center">
               <img id="stampPreviewThumb" class="hidden max-h-16 object-contain" alt="Cop" />
               <span id="stampPlaceholder" class="text-[10px] text-slate-400">Ruang Cop Rasmi (Muat Naik)</span>
             </div>
             <div class="flex items-center justify-between mt-1">
-              <label class="text-[11px] text-blue-700 hover:underline cursor-pointer font-semibold">
+              <label class="text-[11px] text-slate-700 hover:underline cursor-pointer font-medium">
                 Muat Naik Cop (PNG/JPG)
                 <input type="file" accept="image/*" class="hidden" onchange="uploadStampImage(event)" />
               </label>
-              <button type="button" onclick="clearStampImage()" class="text-[11px] text-red-600 hover:underline font-semibold">Padam</button>
+              <button type="button" onclick="clearStampImage()" class="text-[11px] text-slate-600 hover:underline font-medium">Padam</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LEFT PANEL: Staff Reply & Signature Mode (Read-Only Letter) -->
-    <section id="staffPanel" class="hidden no-print lg:col-span-5 bg-white rounded-2xl shadow-lg border-2 border-amber-400 p-5 sm:p-6 overflow-y-auto lg:max-h-[calc(100vh-92px)] space-y-5">
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
-        <h2 class="text-sm font-extrabold text-amber-900">Mod Pekerja (Surat Dikunci)</h2>
-        <p class="text-xs text-amber-800 mt-0.5">Kandungan surat rasmi tidak boleh diubah. Sila lengkapkan pengakuan penerimaan, tandatangan digital, dan jawapan bertulis anda di bawah.</p>
+    <!-- LEFT PANEL: Staff Reply & Signature Mode -->
+    <section id="staffPanel" class="hidden no-print lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-300 p-5 sm:p-6 overflow-y-auto lg:max-h-[calc(100vh-84px)] space-y-5">
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+        <h2 class="text-sm font-bold text-slate-900">Mod Pekerja (Surat Dikunci)</h2>
+        <p class="text-xs text-slate-600 mt-0.5">Kandungan surat rasmi tidak boleh diubah. Sila lengkapkan pengakuan penerimaan, tandatangan digital, dan jawapan bertulis anda di bawah.</p>
       </div>
 
       <div class="space-y-3">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 border-b pb-1">1. Pengakuan Penerimaan (Acknowledgement)</h3>
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b pb-1">1. Pengakuan Penerimaan</h3>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">No. Kad Pengenalan (NRIC)</label>
           <input type="text" id="staffNric" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none" placeholder="cth: 950101-14-5678" />
@@ -536,60 +560,70 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-semibold text-slate-600">Tandatangan Digital Pekerja</label>
-            <button type="button" onclick="clearSignature()" class="text-[11px] text-red-600 hover:underline font-semibold">Padam</button>
+            <button type="button" onclick="clearSignature()" class="text-[11px] text-slate-600 hover:underline font-medium">Padam</button>
           </div>
-          <canvas id="sigCanvas" class="w-full h-28 border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
+          <canvas id="sigCanvas" class="w-full h-28 border border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
         </div>
       </div>
 
       <div class="space-y-2">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 border-b pb-1">2. Jawapan Surat Mohon Penjelasan (Untuk SCL)</h3>
-        <textarea id="staffExplanation" rows="8" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none leading-relaxed" placeholder="Tulis penjelasan bertulis anda di sini..."></textarea>
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b pb-1">2. Jawapan Surat Mohon Penjelasan</h3>
+        <textarea id="staffExplanation" rows="8" oninput="renderPreview()" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 outline-none leading-relaxed" placeholder="Tulis penjelasan bertulis anda di sini..."></textarea>
       </div>
 
       <div class="flex gap-2">
-        <button type="button" onclick="saveCurrentRecord(true)" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">
+        <button type="button" onclick="saveCurrentRecord(true)" class="flex-1 py-2.5 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
           Hantar &amp; Simpan Rekod
         </button>
-        <button type="button" onclick="window.print()" class="flex-1 py-2.5 bg-[#d91f26] hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow transition">
+        <button type="button" onclick="window.print()" class="flex-1 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold rounded-lg transition">
           Cetak / PDF
-        </button>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="shareToStaff('whatsapp')" class="py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition">
-          Kongsi WhatsApp
-        </button>
-        <button type="button" onclick="shareToStaff('email')" class="py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition">
-          Kongsi Emel
         </button>
       </div>
     </section>
 
     <!-- RIGHT PANEL: Live A4 Preview -->
-    <section class="preview-wrapper lg:col-span-7 overflow-x-auto flex justify-center items-start p-3 sm:p-5 bg-slate-200/70 rounded-2xl border border-slate-300/70">
-      <div id="letterPreview" class="space-y-6"></div>
+    <section class="lg:col-span-7 preview-wrapper flex justify-center overflow-x-auto pb-8">
+      <div id="letterPreview" class="flex flex-col gap-6 items-center w-full"></div>
     </section>
   </main>
 
-  <!-- Access Management Modal (Admin Only) -->
+  <!-- Manage Access Modal (ADMIN Only) -->
   <div id="accessModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 bg-[#0b3a78] text-white flex items-center justify-between">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 bg-[#0f172a] text-white flex items-center justify-between">
         <div>
-          <h2 class="font-bold text-base">Urus Akses Pengguna (@pos.com.my)</h2>
-          <p class="text-xs text-blue-200">Tambah atau buang emel staf yang dibenarkan menggunakan sistem ini.</p>
+          <h2 class="font-bold text-base">Urus Akses Pengguna (Admin)</h2>
+          <p class="text-xs text-slate-300">Tambah atau buang pengguna mengikut Department, Rank &amp; Peranan.</p>
         </div>
-        <button type="button" onclick="toggleAccessModal()" class="text-white hover:text-red-200 text-2xl leading-none px-2">&times;</button>
+        <button onclick="toggleAccessModal()" class="text-slate-300 hover:text-white text-2xl leading-none px-2">&times;</button>
       </div>
-      <div class="p-4 border-b bg-slate-50 grid grid-cols-1 sm:grid-cols-4 gap-2">
-        <input type="email" id="newUserEmail" placeholder="emel@pos.com.my" class="px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none" />
-        <input type="password" id="newUserPassword" placeholder="Kata laluan (auto: Posaviation@26)" class="px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none" />
+      <div class="p-4 border-b bg-slate-50 grid grid-cols-1 sm:grid-cols-6 gap-2">
+        <input type="email" id="newUserEmail" placeholder="emel@pos.com.my" class="px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none bg-white" />
+        <input type="password" id="newUserPassword" placeholder="Kata laluan (auto: Posaviation@26)" class="px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none bg-white" />
+        <select id="newUserDept" class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white outline-none">
+          <option value="Passenger Handling">Dept: Passenger Handling</option>
+          <option value="Ramp Services">Dept: Ramp Services</option>
+          <option value="Cargo Operations">Dept: Cargo Operations</option>
+          <option value="Engineering">Dept: Engineering</option>
+          <option value="Ground Support Equipment">Dept: GSE</option>
+          <option value="Human Resources">Dept: Human Resources</option>
+          <option value="All Departments">Dept: All Departments (HOD/Mgr)</option>
+        </select>
+        <select id="newUserRank" class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white outline-none">
+          <option value="SUPERVISOR">Rank: Supervisor</option>
+          <option value="CSM">Rank: CSM</option>
+          <option value="FM">Rank: Flight Manager (FM)</option>
+          <option value="EXECUTIVE">Rank: Executive / Exec Support</option>
+          <option value="DUTY_MANAGER">Rank: Duty Manager</option>
+          <option value="MANAGER">Rank: Manager</option>
+          <option value="HOD">Rank: HOD (En. Azizam)</option>
+        </select>
         <select id="newUserRole" class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white outline-none">
           <option value="USER">USER (SCL sahaja)</option>
           <option value="APPROVER">APPROVER (Semua)</option>
           <option value="ADMIN">ADMIN</option>
         </select>
-        <button type="button" onclick="addAllowedUser()" class="px-3 py-2 bg-[#0b3a78] hover:bg-blue-900 text-white text-xs font-bold rounded-lg transition">
+        <button type="button" onclick="addAllowedUser()" class="px-3 py-2 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
           + Tambah
         </button>
       </div>
@@ -598,6 +632,8 @@
           <thead>
             <tr class="bg-slate-100 text-slate-700 border-b">
               <th class="p-2.5 font-semibold">Emel</th>
+              <th class="p-2.5 font-semibold">Department</th>
+              <th class="p-2.5 font-semibold">Rank</th>
               <th class="p-2.5 font-semibold">Peranan</th>
               <th class="p-2.5 font-semibold text-right">Tindakan</th>
             </tr>
@@ -608,62 +644,62 @@
     </div>
   </div>
 
-  <!-- Send to Staff Modal (For Issuer/Admin) -->
+  <!-- Send to Staff Modal -->
   <div id="sendStaffModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 space-y-4">
+    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h2 class="text-base font-extrabold text-[#0b3a78]">Hantar Surat ke Staff (Mod Pekerja)</h2>
-          <p class="text-xs text-slate-500 mt-1">Staf akan membuka pautan khas ini tanpa perlu log masuk untuk mengisi NRIC, tandatangan digital, tarikh, dan jawapan bertulis.</p>
+          <h2 class="text-base font-bold text-slate-900">Hantar Surat ke Staff</h2>
+          <p class="text-xs text-slate-500 mt-1">Pautan khas ini membuka <strong>Mod Pekerja</strong> untuk staf semak, tandatangan &amp; hantar jawapan.</p>
         </div>
         <button type="button" onclick="document.getElementById('sendStaffModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1">&times;</button>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 gap-3">
         <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. WhatsApp Staf (cth: 60123456789)</label>
-          <input type="text" id="staffPhoneInput" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 outline-none" placeholder="60123456789" />
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. WhatsApp Staf (cth: 0123456789)</label>
+          <input type="text" id="staffPhoneInput" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 outline-none focus:border-slate-500" placeholder="0123456789" />
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-slate-600 mb-1">Emel Staf</label>
-          <input type="email" id="staffEmailInput" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 outline-none" placeholder="staff@pos.com.my" />
+          <input type="email" id="staffEmailInput" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 outline-none focus:border-slate-500" placeholder="staff@pos.com.my" />
         </div>
       </div>
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-        <div class="text-[11px] font-semibold text-slate-600">Pautan Khas Staf (Auto-Jana):</div>
-        <input type="text" id="staffShareUrlInput" readonly class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 outline-none" />
-        <button type="button" onclick="copyStaffShareLink()" class="w-full py-2 bg-[#0b3a78] hover:bg-[#082d5e] text-white text-xs font-bold rounded-lg transition">
-          Salin Pautan (Copy Link)
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+        <div class="text-[11px] font-semibold text-slate-600">Pautan Khas Staf:</div>
+        <input type="text" id="staffShareUrlInput" readonly class="w-full px-3 py-2 text-xs rounded-md border border-slate-300 bg-white text-slate-700 outline-none" />
+        <button type="button" onclick="copyStaffShareLink()" class="w-full py-2 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-md transition">
+          Salin Pautan
         </button>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button type="button" onclick="shareToStaff('whatsapp')" class="py-2.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="shareToStaff('whatsapp')" class="py-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold rounded-lg transition">
           WhatsApp
         </button>
-        <button type="button" onclick="shareToStaff('email')" class="py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="shareToStaff('email')" class="py-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold rounded-lg transition">
           Emel
         </button>
-        <button type="button" onclick="shareToStaff('both')" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="shareToStaff('both')" class="py-2 bg-[#0b3a78] hover:bg-[#082d5e] text-white text-xs font-semibold rounded-lg transition">
           Dua-dua
         </button>
       </div>
-      <p id="copyStaffFeedback" class="hidden text-center text-xs font-semibold text-emerald-700">Pautan berjaya disalin!</p>
+      <p id="copyStaffFeedback" class="hidden text-center text-xs font-semibold text-slate-700">Pautan berjaya disalin.</p>
     </div>
   </div>
 
-  <!-- Case Records Sheet Modal -->
+  <!-- Case Records Modal -->
   <div id="recordsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 bg-[#0b3a78] text-white flex items-center justify-between">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-5xl max-h-[85vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 bg-[#0f172a] text-white flex items-center justify-between">
         <div>
-          <h2 class="font-bold text-base">Rekod Kes Tatatertib (Sheet)</h2>
-          <p class="text-xs text-blue-200">Semua surat yang dijana &amp; jawapan staf direkod di sini. Boleh eksport ke Excel/Google Sheets (CSV).</p>
+          <h2 class="font-bold text-base">Rekod Kes Tatatertib</h2>
+          <p class="text-xs text-slate-300">Semua surat yang dijana &amp; jawapan staf direkod di sini.</p>
         </div>
-        <button onclick="toggleRecordsModal()" class="text-white hover:text-red-200 text-2xl leading-none px-2">&times;</button>
+        <button onclick="toggleRecordsModal()" class="text-slate-300 hover:text-white text-2xl leading-none px-2">&times;</button>
       </div>
       <div class="p-4 border-b bg-slate-50 flex flex-wrap justify-between items-center gap-2">
         <span class="text-xs text-slate-600">Jumlah Rekod: <strong id="totalRecordsText">0</strong></span>
-        <button onclick="exportRecordsCSV()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow transition">
-          Export CSV (Excel / Google Sheets)
+        <button onclick="exportRecordsCSV()" class="px-4 py-2 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
+          Export CSV (Excel / Sheets)
         </button>
       </div>
       <div class="p-4 overflow-auto flex-1">
@@ -681,30 +717,30 @@
             </tr>
           </thead>
           <tbody id="recordsTableBody">
-            <tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada rekod disimpan. Klik "Simpan Rekod" untuk menambah kes.</td></tr>
+            <tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada rekod disimpan.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- Approver Decision Modal (Dibuka melalui link ?approve=REF) -->
+  <!-- Approver Decision Modal -->
   <div id="approverModal" class="hidden fixed inset-0 z-[115] bg-black/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 space-y-4">
       <div>
-        <h2 class="text-lg font-extrabold text-[#0b3a78]">Kelulusan Pengeluaran Action Letter</h2>
-        <p class="text-xs text-slate-500 mt-1">Semak butiran kes dan buat keputusan untuk meluluskan atau menolak pengeluaran surat tindakan.</p>
+        <h2 class="text-base font-bold text-slate-900">Kelulusan Pengeluaran Action Letter</h2>
+        <p class="text-xs text-slate-500 mt-1">Semak butiran kes dan buat keputusan.</p>
       </div>
-      <div id="approverCaseDetails" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1"></div>
+      <div id="approverCaseDetails" class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-1"></div>
       <div>
         <label class="block text-xs font-semibold text-slate-700 mb-1">Nota / Ulasan Approver (Pilihan)</label>
-        <textarea id="approverNoteInput" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none" placeholder="cth: Diluluskan untuk Warning Letter pertama."></textarea>
+        <textarea id="approverNoteInput" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none"></textarea>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="submitApproverDecision('APPROVE')" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="submitApproverDecision('APPROVE')" class="py-2.5 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
           Luluskan (Approve)
         </button>
-        <button type="button" onclick="submitApproverDecision('REJECT')" class="py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="submitApproverDecision('REJECT')" class="py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold rounded-lg transition">
           Tolak (Reject)
         </button>
       </div>
@@ -712,17 +748,17 @@
     </div>
   </div>
 
-  <!-- Approved Pop-up Notification for USER (Auto-muncul bila HOD/Azizam dah luluskan) -->
+  <!-- Approved Pop-up Notification for USER -->
   <div id="approvedPopupModal" class="hidden fixed inset-0 z-[116] bg-black/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 text-center">
-      <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-      <h2 class="text-lg font-extrabold text-slate-900">Action Letter Diluluskan!</h2>
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 space-y-4 text-center">
+      <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center mx-auto text-lg font-bold">✓</div>
+      <h2 class="text-base font-bold text-slate-900">Action Letter Diluluskan</h2>
       <p id="approvedPopupText" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex gap-2">
-        <button type="button" id="btnProceedIssueApproved" class="flex-1 py-2.5 bg-[#0b3a78] hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition">
+        <button type="button" id="btnProceedIssueApproved" class="flex-1 py-2.5 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
           Terus Issue Action Letter
         </button>
-        <button type="button" onclick="document.getElementById('approvedPopupModal').classList.add('hidden')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="document.getElementById('approvedPopupModal').classList.add('hidden')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition">
           Tutup
         </button>
       </div>
@@ -730,10 +766,8 @@
   </div>
 
   <script>
-    // URL Google Apps Script Web App anda (/exec)
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysXvoZEVfF9EH6DvPTKZ9sYHVcIioNSimfvcwkPW9MvGp-gsfXebBpTN99KI6e6nju9g/exec';
 
-    // Complete Lampiran D Misconduct List (Memo 08 Oktober 2024)
     const MISCONDUCT_LIST = [
       { no: "01", text: "Insubordination / Ketidakpatuhan.", cat: "Major" },
       { no: "02", text: "Failure to obey a reasonable order / Gagal mematuhi arahan yang munasabah.", cat: "Major" },
@@ -840,6 +874,35 @@
       { no: "95", text: "Deleting active working files/documents / Memadam fail atau dokumen kerja yang aktif.", cat: "Major" }
     ];
 
+    const POSITION_LEVEL = {
+      'Passenger Service Officer': 1,
+      'Senior Passenger Service Officer': 2,
+      'Operations Officer': 2,
+      'Technician': 2,
+      'Passenger Service Supervisor': 3,
+      'Ramp Supervisor': 3,
+      'Cargo Supervisor': 3,
+      'Loadmaster': 3,
+      'Customer Service Manager': 4,
+      'Flight Manager': 4,
+      'Executive Support': 4,
+      'Executive': 4,
+      'Duty Manager': 4,
+      'Engineer': 4,
+      'Manager': 5,
+      'Head of Department': 5
+    };
+
+    const RANK_MAX_TARGET_LEVEL = {
+      'SUPERVISOR': 2,
+      'CSM': 3,
+      'FM': 3,
+      'EXECUTIVE': 3,
+      'DUTY_MANAGER': 3,
+      'MANAGER': 4,
+      'HOD': 5
+    };
+
     let currentType = 'SCL';
     let selectedMisconducts = [];
     let isStaffMode = false;
@@ -854,14 +917,12 @@
     let pendingApprovalType = 'WL';
     let shownApprovedRefs = new Set();
 
-    // Plain Text Header (No logo colors)
     const POS_LOGO_SVG = `
       <div style="font-family: 'Times New Roman', Times, serif; font-size: 20pt; font-weight: 700; letter-spacing: 0.5px; line-height: 1; color: #000000;">
         POS AVIATION
       </div>
     `;
 
-    // Company Footer
     const DRB_FOOTER_HTML = `
       <div class="a4-page-footer">
         <div>
@@ -890,6 +951,57 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toRoman(num) {
+      const romans = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+      return romans[num] || (num + 1);
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const d = new Date(isoDate + 'T00:00:00');
+      if (isNaN(d.getTime())) return isoDate;
+      const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function extractFirstName(fullName) {
+      if (!fullName) return '';
+      const parts = fullName.trim().split(/\s+(?:BIN|BINTI|A\/L|A\/P|ANAK)\b/i);
+      return (parts[0] || fullName).trim();
+    }
+
+    function autoUpdateDerivedFields() {
+      const dateVal = document.getElementById('inputDate').value || '';
+      const nameVal = document.getElementById('inputName').value || '';
+      const staffNoVal = (document.getElementById('inputStaffNo').value || '').replace(/\D/g, '').slice(-5).padStart(5, '0');
+      document.getElementById('inputShortName').value = extractFirstName(nameVal);
+      if (dateVal) {
+        const d = new Date(dateVal + 'T00:00:00');
+        const yy = String(d.getFullYear()).slice(-2);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        document.getElementById('inputRef').value = `PH/IR/${yy}-${dd}${mm}-${staffNoVal}`;
+      }
+      renderPreview();
+    }
+
+    function setLetterType(type) {
+      currentType = type;
+      document.querySelectorAll('.letter-type-btn').forEach(btn => {
+        btn.className = 'letter-type-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+      });
+      const activeId = type === 'SCL' ? 'btn-scl' : (type === 'WL' ? 'btn-wl' : 'btn-rl');
+      const activeBtn = document.getElementById(activeId);
+      if (activeBtn) {
+        activeBtn.className = 'letter-type-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-[#0f172a] text-white border-[#0f172a]';
+      }
+      renderPreview();
+    }
+
     function issueFollowUpFromCurrent(targetType) {
       if (currentUser && currentUser.role === 'USER') return;
       const currentRef = document.getElementById('inputRef').value || '';
@@ -910,8 +1022,7 @@
 
     function issueFollowUpFromRecord(idx, targetType) {
       const r = caseRecords[idx];
-      if (!r) return;
-      if (currentUser && currentUser.role === 'USER') return;
+      if (!r || (currentUser && currentUser.role === 'USER')) return;
       document.getElementById('inputName').value = r.name || '';
       document.getElementById('inputStaffNo').value = r.staffNo || '';
       document.getElementById('inputDepartment').value = r.department || '';
@@ -921,33 +1032,6 @@
       document.getElementById('linkedSclBanner').classList.remove('hidden');
       document.getElementById('recordsModal').classList.add('hidden');
       setLetterType(targetType);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function toRoman(num) {
-      const romans = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
-      return romans[num] || (num + 1);
-    }
-
-    function formatDisplayDate(isoDate) {
-      if (!isoDate) return '';
-      const d = new Date(isoDate + 'T00:00:00');
-      if (isNaN(d.getTime())) return isoDate;
-      const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
-    }
-
-    function extractFirstName(fullName) {
-      if (!fullName) return '';
-      const parts = fullName.trim().split(/\s+(?:BIN|BINTI|A\/L|A\/P|ANAK)\b/i);
-      return (parts[0] || fullName).trim();
     }
 
     function populateDropdown() {
@@ -981,60 +1065,32 @@
       list.innerHTML = selectedMisconducts.map(m => `
         <div class="flex items-start justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs">
           <div>
-            <span class="font-bold text-[#0b3a78]">No ${m.no}</span>
-            <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold ${m.cat === 'Major' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${m.cat}</span>
+            <span class="font-bold text-slate-900">No ${m.no}</span>
+            <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200 text-slate-700">${m.cat}</span>
             <p class="text-slate-600 mt-0.5 leading-snug">${escapeHtml(m.text)}</p>
           </div>
-          <button type="button" onclick="removeMisconduct('${m.no}')" class="text-red-500 hover:text-red-700 font-bold px-1">&times;</button>
+          <button type="button" onclick="removeMisconduct('${m.no}')" class="text-slate-500 hover:text-slate-900 font-bold px-1">&times;</button>
         </div>
       `).join('');
     }
 
-    function setLetterType(type) {
-      if (currentUser && currentUser.role === 'USER' && type !== 'SCL') {
-        document.getElementById('roleActionNote').classList.remove('hidden');
-        return;
-      }
-      currentType = type;
-      const map = { SCL: 'btn-scl', WL: 'btn-wl', RL: 'btn-rl' };
-      Object.entries(map).forEach(([k, id]) => {
-        const btn = document.getElementById(id);
-        if (k === type) {
-          btn.className = "letter-type-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-[#0b3a78] text-white border-[#0b3a78] shadow-sm";
-        } else {
-          btn.className = "letter-type-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
-        }
-      });
-      renderPreview();
-    }
-
-    function autoUpdateDerivedFields() {
-      const isoDate = document.getElementById('inputDate').value;
-      const fullName = document.getElementById('inputName').value;
-      const staffNo = (document.getElementById('inputStaffNo').value || '').replace(/\s+/g, '');
-
-      let yy = '26', ddmm = '0000';
-      if (isoDate) {
-        const parts = isoDate.split('-');
-        if (parts.length === 3) {
-          yy = parts[0].slice(-2);
-          ddmm = parts[2] + parts[1];
-        }
-      }
-      const last5 = staffNo.slice(-5).padStart(5, '0');
-      document.getElementById('inputRef').value = `PH/IR/${yy}-${ddmm}-${last5}`;
-      document.getElementById('inputShortName').value = extractFirstName(fullName);
-      renderPreview();
-    }
-
     function handlePositionChange() {
-      const pos = document.getElementById('inputPosition').value;
-      const execAllowed = ['Passenger Service Officer', 'Senior Passenger Service Officer', 'Passenger Service Supervisor'];
-      const isExecAllowed = execAllowed.includes(pos);
+      const pos = (document.getElementById('inputPosition').value || '').trim();
+      let targetLevel = POSITION_LEVEL[pos] || 0;
+      if (!targetLevel) {
+        const lower = pos.toLowerCase();
+        if (lower.includes('head of') || lower === 'manager' || lower.includes('senior manager')) targetLevel = 5;
+        else if (lower.includes('duty manager') || lower.includes('flight manager') || lower.includes('customer service manager') || lower.includes('executive')) targetLevel = 4;
+        else if (lower.includes('supervisor') || lower.includes('lead')) targetLevel = 3;
+        else if (lower.includes('senior')) targetLevel = 2;
+        else targetLevel = 1;
+      }
+      const userRank = (currentUser?.rank || (currentUser?.role === 'APPROVER' ? 'HOD' : 'DUTY_MANAGER')).toUpperCase();
+      const maxAllowedLevel = RANK_MAX_TARGET_LEVEL[userRank] || 3;
       const alertBox = document.getElementById('positionIssuerAlert');
       const presetSel = document.getElementById('inputIssuerPreset');
 
-      if (!isExecAllowed) {
+      if (targetLevel > maxAllowedLevel && userRank !== 'HOD') {
         alertBox.classList.remove('hidden');
         presetSel.value = 'azizam';
         presetSel.disabled = true;
@@ -1054,12 +1110,12 @@
         document.getElementById('inputIssuerName').value = 'Azizam Bin Mohamed Yusop';
         document.getElementById('inputIssuerTitle').value = 'Head of Passenger Services';
         if (ccSel) ccSel.value = 'Head of Operations';
-        if (fromInput && !fromInput.value) fromInput.value = 'Head of Passenger Services';
+        if (fromInput) fromInput.value = 'Head of Passenger Services';
       } else if (val === 'exec') {
         document.getElementById('inputIssuerName').value = 'Executive Support';
         document.getElementById('inputIssuerTitle').value = 'Executive Support , Passenger Handling';
         if (ccSel) ccSel.value = 'Head of Passenger Services';
-        if (fromInput && !fromInput.value) fromInput.value = 'Executive Support, Passenger Handling';
+        if (fromInput) fromInput.value = 'Executive Support, Passenger Handling';
       }
       renderPreview();
     }
@@ -1084,54 +1140,24 @@
         const el = document.getElementById(id);
         if (el) el.textContent = isBM ? bm : en;
       };
-      setTxt('lblStep1', 'Select Letter Type', 'Pilih Jenis Surat');
-      setTxt('lblStep2', 'Letter & Employee Details', 'Maklumat Surat & Pekerja');
-      setTxt('lblStep3', 'Case Details / Allegation', 'Keterangan Kes / Laporan (Allegation)');
-      setTxt('lblStep4', 'Misconduct List — Appendix D (No 1–95)', 'Senarai Salah Laku — Lampiran D (No 1–95)');
-      setTxt('lblStep5', 'Signature, Stamp & Issuer', 'Tandatangan, Cop & Pengeluar Surat');
-      setTxt('btnQuickWL', '→ Issue Warning', '→ Terus Issue Warning');
-      setTxt('btnQuickRL', '→ Issue Reminder', '→ Terus Issue Reminder');
-      setTxt('lblDate', 'Letter Date (Auto-Format)', 'Tarikh Surat (Auto-Format)');
-      setTxt('lblRef', 'Ref. No. (Auto)', 'No. Rujukan (Auto)');
-      setTxt('lblName', 'Employee Full Name', 'Nama Penuh Pekerja');
-      setTxt('lblShortName', 'First Name (Auto)', 'Nama Panggilan (Auto)');
-      setTxt('lblStaffNo', 'Staff No.', 'No. Pekerja (Staff No)');
-      setTxt('lblPosition', 'Position (Authority Limit)', 'Jawatan (Had Kuasa Pengeluar)');
-      setTxt('lblDept', 'Department', 'Jabatan (Department)');
-      setTxt('lblCc', 'Cc (By Issuer)', 'Cc (Mengikut Pengeluar)');
-      setTxt('lblFrom', 'From (WL/RL)', 'Daripada (WL/RL)');
-      setTxt('lblOffence', 'Offence No. (WL/RL)', 'Kesalahan Ke- (WL/RL)');
-      setTxt('lblDays', 'Reply Period (SCL)', 'Tempoh Jawapan (SCL)');
-      setTxt('lblSk', 'Sk. / Copy To (SCL)', 'Sk. (SCL)');
-      setTxt('lblMisconductHint', 'Select one or more offences (click to add immediately):', 'Pilih satu atau beberapa kesalahan (klik pada pilihan untuk terus tambah):');
-      setTxt('btnAddMisconduct', '+ Add Offence to Letter', '+ Tambah Kesalahan ke Surat');
-      setTxt('lblIssuerPreset', 'Select Letter Issuer', 'Pilih Pengeluar Surat');
-      setTxt('lblIssuerTitle', 'Issuer Position', 'Jawatan Pengeluar');
-      setTxt('lblIssuerName', 'Issuer Name', 'Nama Pengeluar');
-
-      // Top navigation bar buttons
+      setTxt('lblStep1', '1. Select Letter Type', '1. Pilih Jenis Surat');
+      setTxt('lblStep2', '2. Letter & Employee Details', '2. Maklumat Surat & Pekerja');
+      setTxt('lblStep3', '3. Case Details / Allegation', '3. Keterangan Kes / Laporan');
+      setTxt('lblStep4', '4. Misconduct List — Appendix D (No 1–95)', '4. Senarai Salah Laku — Lampiran D (No 1–95)');
+      setTxt('lblStep5', '5. Signature, Stamp & Issuer', '5. Tandatangan, Cop & Pengeluar Surat');
       setTxt('btnToggleAccess', 'Manage Access', 'Urus Akses');
       setTxt('lblRecordsBtn', 'Case Records', 'Rekod Kes');
       setTxt('btnSaveRecordTop', 'Save Record', 'Simpan Rekod');
-      setTxt('btnSampleTop', 'Load Sample', 'Isi Contoh Data');
+      setTxt('btnSampleTop', 'Sample', 'Contoh');
       setTxt('btnLogoutTop', 'Logout', 'Log Keluar');
       const staffBtn = document.getElementById('btnToggleStaffMode');
-      if (staffBtn) {
-        staffBtn.textContent = isBM ? 'Hantar ke Staff' : 'Send to Staff';
-      }
-
-      const daysInput = document.getElementById('inputDays');
-      if (daysInput) daysInput.value = isBM ? 'tiga (03) hari' : 'three (03) days';
-
-      const alleg = document.getElementById('inputAllegation');
-      if (alleg) alleg.placeholder = isBM ? 'Masukkan perincian kesalahan. Asingkan perenggan dengan baris kosong.' : 'Enter allegation details. Separate paragraphs with a blank line.';
+      if (staffBtn) staffBtn.textContent = isBM ? 'Hantar ke Staff' : 'Send to Staff';
     }
 
     function renderPreview() {
       const lang = document.getElementById('inputLang')?.value || 'EN';
       const isBM = lang === 'BM';
-      const rawDate = document.getElementById('inputDate').value || '';
-      const date = escapeHtml(formatDisplayDate(rawDate));
+      const date = escapeHtml(formatDisplayDate(document.getElementById('inputDate').value || ''));
       const ref = escapeHtml(document.getElementById('inputRef').value || '');
       const name = escapeHtml(document.getElementById('inputName').value || '');
       const shortName = escapeHtml(document.getElementById('inputShortName').value || '');
@@ -1147,107 +1173,68 @@
       const issuerTitle = escapeHtml(document.getElementById('inputIssuerTitle').value || '');
 
       const allegationRaw = document.getElementById('inputAllegation').value || '';
-      const allegationItems = allegationRaw
-        .split(/\n\s*\n/)
-        .map(p => p.trim())
-        .filter(Boolean);
-
-      const allegationParagraphs = allegationItems
-        .map(p => {
-          const match = p.match(/^(\d+[\.\-\)]|[a-zA-Z][\.\)]|•|\-)\s*([\s\S]*)$/);
-          if (match) {
-            return `
-              <div style="display: flex; gap: 8px; margin: 0 0 7px 18px; text-align: justify; font-weight: 700; font-style: italic;">
-                <div style="min-width: 24px; flex-shrink: 0;">${escapeHtml(match[1])}</div>
-                <div style="flex: 1;">${escapeHtml(match[2]).replace(/\n/g, '<br/>')}</div>
-              </div>
-            `;
-          }
-          return `
-            <p style="margin: 0 0 7px 50px; text-align: justify; font-weight: 700; font-style: italic;">${escapeHtml(p).replace(/\n/g, '<br/>')}</p>
-          `;
-        })
-        .join('');
+      const allegationParagraphs = allegationRaw.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+        const match = p.match(/^(\d+[\.\-\)]|[a-zA-Z][\.\)]|•|\-)\s*([\s\S]*)$/);
+        if (match) {
+          return `<div style="display:flex;gap:8px;margin:0 0 7px 18px;text-align:justify;font-weight:700;font-style:italic;"><div style="min-width:24px;">${escapeHtml(match[1])}</div><div style="flex:1;">${escapeHtml(match[2]).replace(/\n/g,'<br/>')}</div></div>`;
+        }
+        return `<p style="margin:0 0 7px 50px;text-align:justify;font-weight:700;font-style:italic;">${escapeHtml(p).replace(/\n/g,'<br/>')}</p>`;
+      }).join('');
 
       const staffNric = escapeHtml(document.getElementById('staffNric')?.value || '');
-      const staffDateRaw = document.getElementById('staffDate')?.value || '';
-      const staffDate = staffDateRaw ? escapeHtml(formatDisplayDate(staffDateRaw)) : '';
+      const staffDate = escapeHtml(formatDisplayDate(document.getElementById('staffDate')?.value || ''));
       const staffReply = escapeHtml(document.getElementById('staffExplanation')?.value || '').replace(/\n/g, '<br/>');
 
-      const sigImgHtml = staffSignatureDataUrl
-        ? `<img src="${staffSignatureDataUrl}" alt="Tandatangan" style="height: 40px; display: inline-block; vertical-align: bottom;" />`
-        : `…………………………….`;
+      const sigImgHtml = staffSignatureDataUrl ? `<img src="${staffSignatureDataUrl}" alt="Tandatangan" style="height:40px;display:inline-block;vertical-align:bottom;" />` : `…………………………….`;
+      const issuerSigHtml = issuerSignatureDataUrl ? `<img src="${issuerSignatureDataUrl}" alt="Sign Pengeluar" style="height:40px;display:inline-block;vertical-align:bottom;" />` : `………………………………..`;
+      const issuerStampHtml = issuerStampDataUrl ? `<img src="${issuerStampDataUrl}" alt="Cop Syarikat" style="height:54px;mix-blend-mode:multiply;margin-left:14px;" />` : `<span style="display:inline-block;border:1px dashed #94a3b8;color:#94a3b8;font-size:8pt;padding:8px 12px;margin-left:14px;">(${isBM ? 'Ruang Cop Syarikat' : 'Company Stamp'})</span>`;
 
-      const issuerSigHtml = issuerSignatureDataUrl
-        ? `<img src="${issuerSignatureDataUrl}" alt="Sign Pengeluar" style="height: 40px; display: inline-block; vertical-align: bottom;" />`
-        : `………………………………..`;
-
-      const issuerStampHtml = issuerStampDataUrl
-        ? `<img src="${issuerStampDataUrl}" alt="Cop Syarikat" style="height: 54px; mix-blend-mode: multiply; margin-left: 14px;" />`
-        : `<span style="display:inline-block; border:1px dashed #94a3b8; color:#94a3b8; font-size:8pt; padding:8px 12px; margin-left:14px;">(${isBM ? 'Ruang Cop Syarikat' : 'Company Stamp'})</span>`;
+      const misconductHtml = selectedMisconducts.map((m, i) =>
+        `<div style="display:flex;gap:8px;margin:3px 0 3px 22px;text-align:justify;font-weight:700;font-style:italic;"><div style="min-width:22px;">${toRoman(i).toLowerCase()}.</div><div style="flex:1;">No ${m.no} - ${escapeHtml(m.text)}</div></div>`
+      ).join('') || `<div style="margin:3px 0 3px 22px;color:#64748b;"><em>(${isBM ? 'Tiada kesalahan dipilih' : 'No misconduct selected'})</em></div>`;
 
       const preview = document.getElementById('letterPreview');
 
       if (currentType === 'SCL') {
-        const misconductHtml = selectedMisconducts.map((m, i) =>
-          `<div style="display: flex; gap: 8px; margin: 3px 0 3px 22px; text-align: justify; font-weight: 700; font-style: italic;">
-            <div style="min-width: 22px;">${toRoman(i).toLowerCase()}.</div>
-            <div style="flex: 1;">No ${m.no} - ${escapeHtml(m.text)}</div>
-          </div>`
-        ).join('') || `<div style="margin: 3px 0 3px 22px; color:#64748b;"><em>(${isBM ? 'Tiada kesalahan dipilih' : 'No misconduct selected'})</em></div>`;
-
         preview.innerHTML = `
-          <!-- PAGE 1+: SHOW CAUSE LETTER (Header & Footer repeat on every printed page) -->
           <div class="a4-page">
             <table class="print-layout-table">
               <thead><tr><td>${getHeaderHtml(ref)}</td></tr></thead>
               <tfoot><tr><td>${DRB_FOOTER_HTML}</td></tr></tfoot>
               <tbody><tr><td>
                 <div class="a4-page-body">
-                  <div style="margin-bottom: 10px; font-weight: 700;">${date}</div>
-                  <table style="border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
-                    <tr><td style="width: 110px; font-weight: 700; padding: 1px 0;">${isBM ? 'Nama' : 'Name'}</td><td style="width: 14px;">:</td><td>${name}</td></tr>
-                    <tr><td style="font-weight: 700; padding: 1px 0;">${isBM ? 'No. Pekerja' : 'Staff No'}</td><td>:</td><td>${staffNo}</td></tr>
-                    <tr><td style="font-weight: 700; padding: 1px 0;">${isBM ? 'Jawatan' : 'Position'}</td><td>:</td><td>${position}</td></tr>
-                    <tr><td style="font-weight: 700; padding: 1px 0;">${isBM ? 'Jabatan' : 'Department'}</td><td>:</td><td>${department}</td></tr>
-                    <tr><td style="font-weight: 700; padding: 1px 0;">${isBM ? 'S.k.' : 'Cc'}</td><td>:</td><td>${cc}</td></tr>
+                  <div style="margin-bottom:10px;font-weight:700;">${date}</div>
+                  <table style="border-collapse:collapse;margin-bottom:12px;font-size:10.5pt;">
+                    <tr><td style="width:110px;font-weight:700;padding:1px 0;">${isBM ? 'Nama' : 'Name'}</td><td style="width:14px;">:</td><td>${name}</td></tr>
+                    <tr><td style="font-weight:700;padding:1px 0;">${isBM ? 'No. Pekerja' : 'Staff No'}</td><td>:</td><td>${staffNo}</td></tr>
+                    <tr><td style="font-weight:700;padding:1px 0;">${isBM ? 'Jawatan' : 'Position'}</td><td>:</td><td>${position}</td></tr>
+                    <tr><td style="font-weight:700;padding:1px 0;">${isBM ? 'Jabatan' : 'Department'}</td><td>:</td><td>${department}</td></tr>
+                    <tr><td style="font-weight:700;padding:1px 0;">${isBM ? 'S.k.' : 'Cc'}</td><td>:</td><td>${cc}</td></tr>
                   </table>
-
-                  <div style="margin-bottom: 8px;">${shortName ? shortName + ',' : ''}</div>
-                  <div style="font-weight: 700; text-decoration: underline; margin-bottom: 8px; font-size: 11pt;">${isBM ? 'SURAT TUNJUK SEBAB' : 'SHOW CAUSE LETTER'}</div>
-                  <p style="margin: 0 0 8px 0;">${isBM ? 'Pihak pengurusan telah menerima laporan yang menyatakan bahawa:' : 'The administration has received a report stating that:'}</p>
+                  <div style="margin-bottom:8px;">${shortName ? shortName + ',' : ''}</div>
+                  <div style="font-weight:700;text-decoration:underline;margin-bottom:8px;font-size:11pt;">${isBM ? 'SURAT TUNJUK SEBAB' : 'SHOW CAUSE LETTER'}</div>
+                  <p style="margin:0 0 8px 0;">${isBM ? 'Pihak pengurusan telah menerima laporan yang menyatakan bahawa:' : 'The administration has received a report stating that:'}</p>
                   ${allegationParagraphs}
-
-                  <div class="no-break" style="margin-top: 8px; margin-bottom: 8px;">
-                    <p style="margin: 0 0 5px 0;">${isBM ? 'Dengan berbuat demikian, anda telah melanggar polisi tatatertib syarikat, khususnya Lampiran D, yang menyatakan:' : "By doing so, you have violated the company's disciplinary policy, specifically Appendix D, which states:"}</p>
+                  <div class="no-break" style="margin:8px 0;">
+                    <p style="margin:0 0 5px 0;">${isBM ? 'Dengan berbuat demikian, anda telah melanggar polisi tatatertib syarikat, khususnya Lampiran D, yang menyatakan:' : "By doing so, you have violated the company's disciplinary policy, specifically Appendix D, which states:"}</p>
                     <div>${misconductHtml}</div>
                   </div>
-
-                  <div class="no-break" style="margin-bottom: 8px;">
-                    <p style="margin: 0 0 7px 0; text-align: justify;">${isBM ? `Oleh itu, anda dikehendaki mengemukakan penjelasan bertulis kepada syarikat mengapa tindakan tatatertib tidak wajar diambil terhadap anda. Anda diberi tempoh <strong>${days}</strong> dari tarikh surat ini untuk menjawab pertuduhan ini.` : `Therefore, you are required to provide a written explanation to the company as to why disciplinary action should not be taken against you. You are given <strong>${days}</strong> from the date of this letter to respond to the allegation.`}</p>
-                    <p style="margin: 0 0 7px 0; text-align: justify;">${isBM ? 'Sekiranya anda gagal mengemukakan penjelasan yang munasabah atau tidak memberi maklum balas dalam tempoh yang ditetapkan, pihak syarikat akan menganggap anda tidak mempunyai alasan yang sah dan tindakan tatatertib sewajarnya akan diambil.' : 'If you fail to provide a reasonable explanation or do not respond within the given time frame, the company will assume that you have no valid reason, and the above allegation will be considered true. Appropriate disciplinary action will then be taken against you.'}</p>
+                  <div class="no-break" style="margin-bottom:8px;">
+                    <p style="margin:0 0 7px 0;text-align:justify;">${isBM ? `Oleh itu, anda dikehendaki mengemukakan penjelasan bertulis kepada syarikat mengapa tindakan tatatertib tidak wajar diambil terhadap anda. Anda diberi tempoh <strong>${days}</strong> dari tarikh surat ini untuk menjawab pertuduhan ini.` : `Therefore, you are required to provide a written explanation to the company as to why disciplinary action should not be taken against you. You are given <strong>${days}</strong> from the date of this letter to respond to the allegation.`}</p>
+                    <p style="margin:0 0 7px 0;text-align:justify;">${isBM ? 'Sekiranya anda gagal mengemukakan penjelasan yang munasabah atau tidak memberi maklum balas dalam tempoh yang ditetapkan, pihak syarikat akan menganggap anda tidak mempunyai alasan yang sah dan tindakan tatatertib sewajarnya akan diambil.' : 'If you fail to provide a reasonable explanation or do not respond within the given time frame, the company will assume that you have no valid reason, and the above allegation will be considered true. Appropriate disciplinary action will then be taken against you.'}</p>
                   </div>
-
                   <div class="no-break">
-                    <p style="margin: 0 0 10px 0;">${isBM ? 'Terima kasih atas perhatian anda.' : 'Thank you for your attention.'}</p>
-                    <div style="font-weight: 700; margin-bottom: 6px;">POS AVIATION SDN BHD</div>
-
-                    <div style="display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; min-height: 46px;">
-                      <div>
-                        <div style="margin-bottom: 2px;">${issuerSigHtml}</div>
-                        <div style="font-weight: 700;">${issuerTitle}</div>
-                      </div>
+                    <p style="margin:0 0 10px 0;">${isBM ? 'Terima kasih atas perhatian anda.' : 'Thank you for your attention.'}</p>
+                    <div style="font-weight:700;margin-bottom:6px;">POS AVIATION SDN BHD</div>
+                    <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:8px;min-height:46px;">
+                      <div><div style="margin-bottom:2px;">${issuerSigHtml}</div><div style="font-weight:700;">${issuerTitle}</div></div>
                       ${issuerStampHtml}
                     </div>
-
-                    <div style="font-size: 10pt; margin: 10px 0 16px 0;">Sk.&nbsp;&nbsp;&nbsp;&nbsp;${sk}</div>
-
-                    <div style="border-top: 1px solid #000; padding-top: 14px; margin-top: 16px; font-size: 10pt; padding-bottom: 16px;">
-                      <div style="font-weight: 700; text-decoration: underline; margin-bottom: 8px;">${isBM ? 'Akuan Penerimaan' : 'Acknowledgement of Receipt'}</div>
-                      <p style="margin: 0 0 14px 0; text-align: justify;">
-                        ${isBM ? `Saya, <u>&nbsp;&nbsp;${name}&nbsp;&nbsp;</u>, No. KP: <u>&nbsp;&nbsp;${staffNric || '…………………………'}&nbsp;&nbsp;</u>, telah membaca dan memahami sepenuhnya kandungan surat ini serta mengakui penerimaannya.` : `I, <u>&nbsp;&nbsp;${name}&nbsp;&nbsp;</u> (Name), NRIC: <u>&nbsp;&nbsp;${staffNric || '…………………………'}&nbsp;&nbsp;</u>, have read and fully understood the contents of this letter, and hereby acknowledge receipt of it.`}
-                      </p>
-                      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px;">
+                    <div style="font-size:10pt;margin:10px 0 16px 0;">Sk.&nbsp;&nbsp;&nbsp;&nbsp;${sk}</div>
+                    <div style="border-top:1px solid #000;padding-top:14px;margin-top:16px;font-size:10pt;padding-bottom:16px;">
+                      <div style="font-weight:700;text-decoration:underline;margin-bottom:8px;">${isBM ? 'Akuan Penerimaan' : 'Acknowledgement of Receipt'}</div>
+                      <p style="margin:0 0 14px 0;text-align:justify;">${isBM ? `Saya, <u>&nbsp;&nbsp;${name}&nbsp;&nbsp;</u>, No. KP: <u>&nbsp;&nbsp;${staffNric || '…………………………'}&nbsp;&nbsp;</u>, telah membaca dan memahami sepenuhnya kandungan surat ini serta mengakui penerimaannya.` : `I, <u>&nbsp;&nbsp;${name}&nbsp;&nbsp;</u> (Name), NRIC: <u>&nbsp;&nbsp;${staffNric || '…………………………'}&nbsp;&nbsp;</u>, have read and fully understood the contents of this letter, and hereby acknowledge receipt of it.`}</p>
+                      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;">
                         <div>${isBM ? 'Tandatangan' : 'Signature'}: ${sigImgHtml}</div>
                         <div>${isBM ? 'Tarikh' : 'Date'}: ${staffDate || '…………….................'}</div>
                       </div>
@@ -1257,32 +1244,20 @@
               </td></tr></tbody>
             </table>
           </div>
-
-          <!-- NEXT PAGE: JAWAPAN SURAT MOHON PENJELASAN (Header & Footer repeat on every printed page) -->
           <div class="a4-page">
             <table class="print-layout-table">
               <thead><tr><td>${getHeaderHtml(ref)}</td></tr></thead>
               <tfoot><tr><td>${DRB_FOOTER_HTML}</td></tr></tfoot>
               <tbody><tr><td>
                 <div class="a4-page-body">
-                  <div style="text-align: center; font-weight: 700; text-decoration: underline; font-size: 12pt; margin: 8px 0 16px 0;">
-                    ${isBM ? 'JAWAPAN SURAT MOHON PENJELASAN' : 'REPLY TO SHOW CAUSE LETTER'}
-                  </div>
-                  <div style="margin-bottom: 12px;"><strong>${isBM ? 'Tarikh' : 'Date'}:</strong> ${staffDate || '…………………………'}</div>
-                  <div style="margin-bottom: 14px;">
-                    <div><strong>${isBM ? 'KEPADA,' : 'TO,'}</strong></div>
-                    <div>${issuerName}</div>
-                    <div>${issuerTitle}</div>
-                  </div>
-
-                  <div style="border: 1px solid #000; min-height: 360px; padding: 14px; font-size: 10.5pt; line-height: 1.55; text-align: justify;">
-                    ${staffReply || `<span style="color:#94a3b8;">(${isBM ? 'Ruangan jawapan bertulis pekerja' : 'Employee written explanation space'})</span>`}
-                  </div>
-                  <div style="font-size: 8.5pt; font-style: italic; margin: 6px 0 18px 0;">${isBM ? '*Gunakan helaian tambahan jika ruangan tidak mencukupi' : '*Use additional sheet(s) if space is insufficient'}</div>
-
-                  <div class="no-break" style="padding-bottom: 14px;">
-                    <div style="margin-bottom: 8px;">${isBM ? 'Yang benar,' : 'Yours sincerely,'}</div>
-                    <div style="min-height: 44px; margin-bottom: 4px;">${sigImgHtml}</div>
+                  <div style="text-align:center;font-weight:700;text-decoration:underline;font-size:12pt;margin:8px 0 16px 0;">${isBM ? 'JAWAPAN SURAT MOHON PENJELASAN' : 'REPLY TO SHOW CAUSE LETTER'}</div>
+                  <div style="margin-bottom:12px;"><strong>${isBM ? 'Tarikh' : 'Date'}:</strong> ${staffDate || '…………………………'}</div>
+                  <div style="margin-bottom:14px;"><div><strong>${isBM ? 'KEPADA,' : 'TO,'}</strong></div><div>${issuerName}</div><div>${issuerTitle}</div></div>
+                  <div style="border:1px solid #000;min-height:360px;padding:14px;font-size:10.5pt;line-height:1.55;text-align:justify;">${staffReply || `<span style="color:#94a3b8;">(${isBM ? 'Ruangan jawapan bertulis pekerja' : 'Employee written explanation space'})</span>`}</div>
+                  <div style="font-size:8.5pt;font-style:italic;margin:6px 0 18px 0;">${isBM ? '*Gunakan helaian tambahan jika ruangan tidak mencukupi' : '*Use additional sheet(s) if space is insufficient'}</div>
+                  <div class="no-break" style="padding-bottom:14px;">
+                    <div style="margin-bottom:8px;">${isBM ? 'Yang benar,' : 'Yours sincerely,'}</div>
+                    <div style="min-height:44px;margin-bottom:4px;">${sigImgHtml}</div>
                     <div><strong>${isBM ? 'Nama' : 'Name'}:</strong> ${name}</div>
                     <div><strong>${isBM ? 'Jawatan' : 'Position'}:</strong> ${position}</div>
                     <div><strong>${isBM ? 'Tarikh' : 'Date'}:</strong> ${staffDate || '…………………………'}</div>
@@ -1294,73 +1269,47 @@
         `;
       } else {
         const label = currentType === 'WL' ? (isBM ? 'AMARAN' : 'WARNING') : (isBM ? 'PERINGATAN' : 'REMINDER');
-        const misconductHtml = selectedMisconducts.map((m, i) =>
-          `<div style="display: flex; gap: 8px; margin: 3px 0 3px 22px; text-align: justify; font-weight: 700; font-style: italic;">
-            <div style="min-width: 22px;">${toRoman(i).toLowerCase()}.</div>
-            <div style="flex: 1;">No ${m.no} - ${escapeHtml(m.text)}</div>
-          </div>`
-        ).join('') || `<div style="margin: 3px 0 3px 22px; color:#64748b;"><em>(${isBM ? 'Tiada kesalahan dipilih' : 'No misconduct selected'})</em></div>`;
-
         preview.innerHTML = `
-          <!-- PAGE 1: WARNING / REMINDER -->
           <div class="a4-page">
             ${getHeaderHtml(ref)}
             <div class="a4-page-body">
-              <table style="border-collapse: collapse; width: 100%; margin-bottom: 12px; font-size: 10.5pt; font-weight: 700;">
-                <tr><td style="width: 85px; padding: 2px 0;">${isBM ? 'Ruj' : 'Ref'}</td><td style="width: 18px;">:</td><td>${ref}${linkedSclRef ? ` <span style="font-weight:400; font-size:9pt;">(Ref SCL: ${escapeHtml(linkedSclRef)})</span>` : ''}</td></tr>
-                <tr><td style="padding: 2px 0;">${isBM ? 'Tarikh' : 'Date'}</td><td>:</td><td>${date}</td></tr>
-                <tr><td style="padding: 2px 0;">${isBM ? 'Kepada' : 'To'}</td><td>:</td><td>${name} – S/N ${staffNo}</td></tr>
-                <tr><td style="padding: 2px 0;">${isBM ? 'Daripada' : 'From'}</td><td>:</td><td>${from}</td></tr>
-                <tr><td style="padding: 2px 0;">${isBM ? 'S.k.' : 'Cc'}</td><td>:</td><td>${cc}</td></tr>
+              <table style="border-collapse:collapse;width:100%;margin-bottom:12px;font-size:10.5pt;font-weight:700;">
+                <tr><td style="width:85px;padding:2px 0;">${isBM ? 'Ruj' : 'Ref'}</td><td style="width:18px;">:</td><td>${ref}${linkedSclRef ? ` <span style="font-weight:400;font-size:9pt;">(Ref SCL: ${escapeHtml(linkedSclRef)})</span>` : ''}</td></tr>
+                <tr><td style="padding:2px 0;">${isBM ? 'Tarikh' : 'Date'}</td><td>:</td><td>${date}</td></tr>
+                <tr><td style="padding:2px 0;">${isBM ? 'Kepada' : 'To'}</td><td>:</td><td>${name} – S/N ${staffNo}</td></tr>
+                <tr><td style="padding:2px 0;">${isBM ? 'Daripada' : 'From'}</td><td>:</td><td>${from}</td></tr>
+                <tr><td style="padding:2px 0;">${isBM ? 'S.k.' : 'Cc'}</td><td>:</td><td>${cc}</td></tr>
               </table>
-
-              <div style="font-weight: 700; font-size: 11pt; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 12px;">
-                ${isBM ? 'Perkara' : 'Subject'}: ${label}
-              </div>
-
-              <p style="margin: 0 0 8px 0;">${isBM ? 'Pihak pengurusan telah menerima laporan yang menyatakan bahawa:' : 'The administration has received a report stating that:'}</p>
-              <div style="margin-bottom: 10px;">${allegationParagraphs}</div>
-
-              <p style="margin: 10px 0 5px 0;">${isBM ? 'Dengan berbuat demikian, anda telah melanggar polisi tatatertib syarikat, khususnya Lampiran D, yang menyatakan:' : "By doing so, you have violated the company's disciplinary policy, specifically Appendix D, which states:"}</p>
-              <div style="margin-top: 4px;">${misconductHtml}</div>
+              <div style="font-weight:700;font-size:11pt;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:12px;">${isBM ? 'Perkara' : 'Subject'}: ${label}</div>
+              <p style="margin:0 0 8px 0;">${isBM ? 'Pihak pengurusan telah menerima laporan yang menyatakan bahawa:' : 'The administration has received a report stating that:'}</p>
+              <div style="margin-bottom:10px;">${allegationParagraphs}</div>
+              <p style="margin:10px 0 5px 0;">${isBM ? 'Dengan berbuat demikian, anda telah melanggar polisi tatatertib syarikat, khususnya Lampiran D, yang menyatakan:' : "By doing so, you have violated the company's disciplinary policy, specifically Appendix D, which states:"}</p>
+              <div style="margin-top:4px;">${misconductHtml}</div>
             </div>
             ${DRB_FOOTER_HTML}
           </div>
-
-          <!-- PAGE 2: WARNING / REMINDER -->
           <div class="a4-page">
             ${getHeaderHtml(ref)}
             <div class="a4-page-body">
-              <p style="margin: 12px 0 14px 0; text-align: justify;">
-                ${isBM ? `Berdasarkan rekod, didapati ini adalah kesalahan anda yang ke-<strong>${offenceCount}</strong>. Walau bagaimanapun, perkara ini tidak boleh diterima dan dianggap sebagai salah laku. Surat ini berfungsi sebagai <strong>${label}</strong> kepada anda. Prestasi anda akan dipantau dengan teliti.` : `From the records, it was found that this is your <strong>${offenceCount}</strong> offence. However, this is still unacceptable. We consider this misconduct. This letter serves as a <strong>${label}</strong> to you. In line with this, your performance will be monitored closely. Therefore, you are urged to be more vigilant and strictly comply with company rules and procedures.`}
-              </p>
-              <p style="margin: 0 0 16px 0;">${isBM ? 'Sekian,' : 'Regards,'}</p>
-
-              <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 10.5pt;">
+              <p style="margin:12px 0 14px 0;text-align:justify;">${isBM ? `Berdasarkan rekod, didapati ini adalah kesalahan anda yang ke-<strong>${offenceCount}</strong>. Surat ini berfungsi sebagai <strong>${label}</strong> kepada anda.` : `From the records, it was found that this is your <strong>${offenceCount}</strong> offence. This letter serves as a <strong>${label}</strong> to you. Therefore, you are urged to be more vigilant and strictly comply with company rules and procedures.`}</p>
+              <p style="margin:0 0 16px 0;">${isBM ? 'Sekian,' : 'Regards,'}</p>
+              <table style="width:100%;border-collapse:collapse;border:1px solid #000;font-size:10.5pt;">
                 <tr>
-                  <td style="width: 50%; height: 70px; border: 1px solid #000; vertical-align: bottom; padding: 6px 10px;">
-                    ${issuerSignatureDataUrl ? `<img src="${issuerSignatureDataUrl}" alt="Sign" style="height: 42px; display:inline-block;" />` : ''}
-                    ${issuerStampDataUrl ? `<img src="${issuerStampDataUrl}" alt="Cop" style="height: 48px; display:inline-block; margin-left:8px; mix-blend-mode:multiply;" />` : ''}
+                  <td style="width:50%;height:70px;border:1px solid #000;vertical-align:bottom;padding:6px 10px;">
+                    ${issuerSignatureDataUrl ? `<img src="${issuerSignatureDataUrl}" alt="Sign" style="height:42px;display:inline-block;" />` : ''}
+                    ${issuerStampDataUrl ? `<img src="${issuerStampDataUrl}" alt="Cop" style="height:48px;display:inline-block;margin-left:8px;mix-blend-mode:multiply;" />` : ''}
                   </td>
-                  <td style="width: 50%; height: 70px; border: 1px solid #000; vertical-align: bottom; padding: 6px 10px;">
-                    ${staffSignatureDataUrl ? `<img src="${staffSignatureDataUrl}" alt="Tandatangan" style="height: 44px;" />` : ''}
+                  <td style="width:50%;height:70px;border:1px solid #000;vertical-align:bottom;padding:6px 10px;">
+                    ${staffSignatureDataUrl ? `<img src="${staffSignatureDataUrl}" alt="Tandatangan" style="height:44px;" />` : ''}
                   </td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000; padding: 6px 10px; vertical-align: top;">
-                    <strong>${isBM ? 'Dikeluarkan oleh:' : 'Issued by:'}</strong><br/>
-                    <strong>${issuerName}</strong><br/>
-                    <strong>${issuerTitle}</strong>
-                  </td>
-                  <td style="border: 1px solid #000; padding: 6px 10px; vertical-align: top;">
-                    <strong>${isBM ? 'Diakui oleh:' : 'Acknowledge by:'}</strong><br/>
-                    <strong>${name}</strong><br/>
-                    <strong>S/n: ${staffNo}</strong>
-                  </td>
+                  <td style="border:1px solid #000;padding:6px 10px;vertical-align:top;"><strong>${isBM ? 'Dikeluarkan oleh:' : 'Issued by:'}</strong><br/><strong>${issuerName}</strong><br/><strong>${issuerTitle}</strong></td>
+                  <td style="border:1px solid #000;padding:6px 10px;vertical-align:top;"><strong>${isBM ? 'Diakui oleh:' : 'Acknowledge by:'}</strong><br/><strong>${name}</strong><br/><strong>S/n: ${staffNo}</strong></td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #000; padding: 6px 10px;"><strong>${isBM ? 'Tarikh' : 'Date'} :</strong> ${date}</td>
-                  <td style="border: 1px solid #000; padding: 6px 10px;"><strong>${isBM ? 'Tarikh' : 'Date'} :</strong> ${staffDate}</td>
+                  <td style="border:1px solid #000;padding:6px 10px;"><strong>${isBM ? 'Tarikh' : 'Date'} :</strong> ${date}</td>
+                  <td style="border:1px solid #000;padding:6px 10px;"><strong>${isBM ? 'Tarikh' : 'Date'} :</strong> ${staffDate}</td>
                 </tr>
               </table>
             </div>
@@ -1372,11 +1321,15 @@
 
     function applyLoggedInSession(user) {
       document.getElementById('loginModal').classList.add('hidden');
-      document.getElementById('currentUserBadge').textContent = `${user.email} (${user.role})`;
+      const deptLabel = user.department ? ` • ${user.department}` : '';
+      document.getElementById('currentUserBadge').textContent = `${user.email} (${user.role}${deptLabel})`;
 
-      const isAdmin = user.role === 'ADMIN';
-      document.getElementById('btnToggleAccess').classList.toggle('hidden', !isAdmin);
+      const deptInput = document.getElementById('inputDepartment');
+      if (deptInput && user.department && user.department !== 'All Departments') {
+        deptInput.value = user.department;
+      }
 
+      document.getElementById('btnToggleAccess').classList.toggle('hidden', user.role !== 'ADMIN');
       const isUserOnly = user.role === 'USER';
       document.getElementById('btn-wl').disabled = isUserOnly;
       document.getElementById('btn-rl').disabled = isUserOnly;
@@ -1396,24 +1349,8 @@
       await saveCurrentRecord(false);
       const ref = document.getElementById('inputRef').value || '';
       const baseUrl = window.location.href.split('?')[0];
-      const res = await callAppsScript({
-        action: 'requestApproval',
-        ref,
-        targetType,
-        userEmail: currentUser.email,
-        appUrl: baseUrl
-      });
+      const res = await callAppsScript({ action: 'requestApproval', ref, targetType, userEmail: currentUser.email, appUrl: baseUrl });
       if (res && res.ok) {
-        let toast = document.getElementById('saveToast');
-        if (!toast) {
-          toast = document.createElement('div');
-          toast.id = 'saveToast';
-          toast.className = 'no-print fixed bottom-5 right-5 z-[120] bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl transition';
-          document.body.appendChild(toast);
-        }
-        toast.textContent = `Permohonan kelulusan ${targetType} telah dihantar kepada Approver!`;
-        toast.style.opacity = '1';
-        setTimeout(() => { toast.style.opacity = '0'; }, 3500);
         await loadRecordsFromSheet();
       }
     }
@@ -1421,18 +1358,10 @@
     async function submitApproverDecision(decision) {
       const note = (document.getElementById('approverNoteInput').value || '').trim();
       const msg = document.getElementById('approverResultMsg');
-      const res = await callAppsScript({
-        action: 'approveAction',
-        ref: pendingApprovalRef,
-        decision,
-        approverEmail: currentUser ? currentUser.email : 'APPROVER',
-        note
-      });
+      const res = await callAppsScript({ action: 'approveAction', ref: pendingApprovalRef, decision, approverEmail: currentUser ? currentUser.email : 'APPROVER', note });
       if (res && res.ok) {
-        msg.textContent = decision === 'APPROVE'
-          ? 'Permohonan berjaya DILULUSKAN! Pemohon telah dimaklumkan.'
-          : 'Permohonan telah DITOLAK.';
-        msg.className = `text-xs font-semibold text-center p-2 rounded-lg ${decision === 'APPROVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`;
+        msg.textContent = decision === 'APPROVE' ? 'Permohonan berjaya DILULUSKAN!' : 'Permohonan telah DITOLAK.';
+        msg.className = 'text-xs font-semibold text-center p-2 rounded-lg bg-slate-100 text-slate-900';
         msg.classList.remove('hidden');
       } else {
         msg.textContent = res?.error || 'Gagal menyimpan keputusan.';
@@ -1443,20 +1372,13 @@
 
     function checkApprovedPopups() {
       if (!currentUser || currentUser.role !== 'USER') return;
-      const approved = caseRecords.find(r =>
-        String(r.status || '').startsWith('Diluluskan (') &&
-        r.issuedBy === currentUser.email &&
-        !shownApprovedRefs.has(r.ref + '|' + r.status)
-      );
+      const approved = caseRecords.find(r => String(r.status || '').startsWith('Diluluskan (') && r.issuedBy === currentUser.email && !shownApprovedRefs.has(r.ref + '|' + r.status));
       if (!approved) return;
       shownApprovedRefs.add(approved.ref + '|' + approved.status);
       const targetType = String(approved.status).includes('(RL)') ? 'RL' : 'WL';
-      const idx = caseRecords.indexOf(approved);
-      document.getElementById('approvedPopupText').textContent =
-        `Approver telah meluluskan pengeluaran ${targetType === 'WL' ? 'Warning Letter (WL)' : 'Reminder Letter (RL)'} bagi kes ${approved.name} (No. Ruj: ${approved.ref}).`;
+      document.getElementById('approvedPopupText').textContent = `Approver telah meluluskan pengeluaran ${targetType} bagi kes ${approved.name} (${approved.ref}).`;
       document.getElementById('btnProceedIssueApproved').onclick = () => {
         document.getElementById('approvedPopupModal').classList.add('hidden');
-        // Benarkan USER issue surat yang telah diluluskan ini
         document.getElementById('inputName').value = approved.name || '';
         document.getElementById('inputStaffNo').value = approved.staffNo || '';
         document.getElementById('inputDepartment').value = approved.department || '';
@@ -1475,40 +1397,27 @@
       const password = (document.getElementById('loginPassword').value || '').trim();
       const remember = document.getElementById('rememberDevice')?.checked;
       const err = document.getElementById('loginError');
-
       if (!email.endsWith('@pos.com.my')) {
         err.textContent = 'Sila gunakan emel rasmi syarikat @pos.com.my sahaja.';
         err.classList.remove('hidden');
         return;
       }
-
       const result = await callAppsScript({ action: 'login', email, password });
       if (!result || !result.ok) {
-        err.textContent = result?.error || 'Gagal log masuk. Sila semak emel & kata laluan.';
+        err.textContent = result?.error || 'Gagal log masuk.';
         err.classList.remove('hidden');
         return;
       }
-
       err.classList.add('hidden');
       currentUser = result.user;
-
       if (remember && !currentUser.mustChangePassword) {
         localStorage.setItem('pos_aviation_remembered_user', JSON.stringify(currentUser));
-        if (window.PublicKeyCredential) {
-          localStorage.setItem('pos_aviation_biometric_user', JSON.stringify(currentUser));
-        }
       } else {
         localStorage.removeItem('pos_aviation_remembered_user');
       }
-
       applyLoggedInSession(currentUser);
-
-      // Paksa tukar kata laluan jika masih guna Posaviation@26
       if (currentUser.mustChangePassword) {
         document.getElementById('cpOldPassword').value = password;
-        document.getElementById('cpNewPassword').value = '';
-        document.getElementById('cpConfirmPassword').value = '';
-        document.getElementById('cpError').classList.add('hidden');
         document.getElementById('changePasswordModal').classList.remove('hidden');
       }
     }
@@ -1518,23 +1427,12 @@
       const newPassword = (document.getElementById('cpNewPassword').value || '').trim();
       const confirmPassword = (document.getElementById('cpConfirmPassword').value || '').trim();
       const err = document.getElementById('cpError');
-
-      if (!newPassword || newPassword.length < 6) {
-        err.textContent = 'Kata laluan baharu mestilah sekurang-kurangnya 6 aksara.';
+      if (!newPassword || newPassword.length < 6 || newPassword !== confirmPassword) {
+        err.textContent = 'Pastikan kata laluan baharu sekurang-kurangnya 6 aksara dan sepadan.';
         err.classList.remove('hidden');
         return;
       }
-      if (newPassword !== confirmPassword) {
-        err.textContent = 'Kata laluan baharu dan pengesahan tidak sepadan.';
-        err.classList.remove('hidden');
-        return;
-      }
-      const res = await callAppsScript({
-        action: 'changePassword',
-        email: currentUser.email,
-        oldPassword,
-        newPassword
-      });
+      const res = await callAppsScript({ action: 'changePassword', email: currentUser.email, oldPassword, newPassword });
       if (!res || !res.ok) {
         err.textContent = res?.error || 'Gagal menukar kata laluan.';
         err.classList.remove('hidden');
@@ -1546,43 +1444,10 @@
     }
 
     async function handleBiometricLogin() {
-      const err = document.getElementById('loginError');
-      const savedBioUser = localStorage.getItem('pos_aviation_biometric_user') || localStorage.getItem('pos_aviation_remembered_user');
-      if (!savedBioUser) {
-        err.textContent = 'Sila log masuk dengan emel & kata laluan sekali dahulu untuk aktifkan cap jari pada peranti ini.';
-        err.classList.remove('hidden');
-        return;
-      }
-      if (!window.PublicKeyCredential) {
-        err.textContent = 'Peranti atau pelayar ini tidak menyokong pengesahan cap jari / biometrik.';
-        err.classList.remove('hidden');
-        return;
-      }
-      try {
-        err.classList.add('hidden');
-        const user = JSON.parse(savedBioUser);
-        const challenge = new Uint8Array(32);
-        window.crypto.getRandomValues(challenge);
-        await navigator.credentials.create({
-          publicKey: {
-            challenge: challenge,
-            rp: { name: "POS Aviation Tatatertib" },
-            user: {
-              id: new TextEncoder().encode(user.email),
-              name: user.email,
-              displayName: user.name || user.email
-            },
-            pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
-            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
-            timeout: 60000
-          }
-        });
-        currentUser = user;
-        applyLoggedInSession(user);
-      } catch (ex) {
-        err.textContent = 'Pengesahan cap jari dibatalkan atau gagal. Sila cuba lagi atau guna kata laluan.';
-        err.classList.remove('hidden');
-      }
+      const saved = localStorage.getItem('pos_aviation_remembered_user');
+      if (!saved || !window.PublicKeyCredential) return;
+      currentUser = JSON.parse(saved);
+      applyLoggedInSession(currentUser);
     }
 
     function logoutUser() {
@@ -1611,7 +1476,7 @@
       document.getElementById('inputPosition').value = 'Passenger Service Officer';
       document.getElementById('inputDepartment').value = 'Passenger Handling';
       document.getElementById('inputCc').value = 'Head of Passenger Services';
-      document.getElementById('inputFrom').value = 'Head of Passenger Services';
+      document.getElementById('inputFrom').value = 'Executive Support, Passenger Handling';
       document.getElementById('inputOffenceCount').value = '1st';
       document.getElementById('inputDays').value = 'three (03) days';
       document.getElementById('inputSk').value = 'Head of People Operation / Personal File';
@@ -1619,9 +1484,7 @@
       applyIssuerPreset();
       autoUpdateDerivedFields();
       handlePositionChange();
-
-      document.getElementById('inputAllegation').value =
-`You allegedly disclosed confidential passenger information obtained through the ANA check-in system by sharing a screenshot on your personal WhatsApp Status.`;
+      document.getElementById('inputAllegation').value = 'You allegedly disclosed confidential passenger information obtained through the ANA check-in system by sharing a screenshot on your personal WhatsApp Status.';
       selectedMisconducts = [MISCONDUCT_LIST[36], MISCONDUCT_LIST[0]];
       renderSelectedMisconducts();
       renderPreview();
@@ -1631,8 +1494,7 @@
       await saveCurrentRecord(false);
       const ref = document.getElementById('inputRef').value || '-';
       const baseUrl = window.location.href.split('?')[0];
-      const url = `${baseUrl}?ref=${encodeURIComponent(ref)}`;
-      document.getElementById('staffShareUrlInput').value = url;
+      document.getElementById('staffShareUrlInput').value = `${baseUrl}?ref=${encodeURIComponent(ref)}`;
       document.getElementById('copyStaffFeedback').classList.add('hidden');
       document.getElementById('sendStaffModal').classList.remove('hidden');
     }
@@ -1642,19 +1504,44 @@
       if (!input) return;
       input.select();
       input.setSelectionRange(0, 99999);
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch (e) {
-        copied = false;
-      }
-      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+      try { document.execCommand('copy'); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(input.value).catch(() => {});
       }
       const fb = document.getElementById('copyStaffFeedback');
       if (fb) {
         fb.classList.remove('hidden');
         setTimeout(() => fb.classList.add('hidden'), 2500);
+      }
+    }
+
+    function toggleStaffMode() {
+      isStaffMode = !isStaffMode;
+      document.body.classList.toggle('staff-mode', isStaffMode);
+      document.getElementById('staffPanel')?.classList.toggle('hidden', !isStaffMode);
+      document.getElementById('adminPanel')?.classList.toggle('hidden', isStaffMode);
+      ['btnSaveRecordTop', 'btnSampleTop', 'btnToggleAccess', 'btnLogoutTop'].forEach(id => {
+        document.getElementById(id)?.classList.toggle('hidden', isStaffMode);
+      });
+      if (isStaffMode) setTimeout(setupStaffSignatureCanvas, 120);
+      renderPreview();
+    }
+
+    function shareToStaff(channel) {
+      const ref = document.getElementById('inputRef')?.value || '-';
+      const name = document.getElementById('inputName')?.value || 'Staff';
+      const baseUrl = window.location.href.split('?')[0];
+      const shareUrl = document.getElementById('staffShareUrlInput')?.value || `${baseUrl}?ref=${encodeURIComponent(ref)}`;
+      let phone = (document.getElementById('staffPhoneInput')?.value || '').replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = '6' + phone;
+      const email = (document.getElementById('staffEmailInput')?.value || '').trim();
+      const msgText = `Salam ${name},\n\nAnda telah menerima surat rasmi tatatertib POS Aviation (No. Rujukan: ${ref}).\nSila buka pautan berikut untuk semak, tandatangan digital & hantar jawapan anda:\n${shareUrl}\n\nTerima kasih.`;
+      if (channel === 'whatsapp' || channel === 'both') {
+        window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msgText)}` : `https://wa.me/?text=${encodeURIComponent(msgText)}`, '_blank');
+      }
+      if (channel === 'email' || channel === 'both') {
+        const subject = `[POS Aviation] Surat Tatatertib: ${ref} - ${name}`;
+        window.open(`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msgText)}`, '_blank');
       }
     }
 
@@ -1665,25 +1552,17 @@
       canvas.width = rect.width || 300;
       canvas.height = rect.height || 112;
       const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#111827';
-
+      ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#111827';
       let drawing = false;
       const getPos = (e) => {
         const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - r.left, y: clientY - r.top };
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
       };
       const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
       const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-      const end = () => {
-        if (!drawing) return;
-        drawing = false;
-        staffSignatureDataUrl = canvas.toDataURL('image/png');
-        renderPreview();
-      };
+      const end = () => { if (!drawing) return; drawing = false; staffSignatureDataUrl = canvas.toDataURL('image/png'); renderPreview(); };
       canvas.onmousedown = start; canvas.onmousemove = move; canvas.onmouseup = end; canvas.onmouseleave = end;
       canvas.ontouchstart = start; canvas.ontouchmove = move; canvas.ontouchend = end;
     }
@@ -1702,25 +1581,17 @@
       canvas.width = rect.width || 240;
       canvas.height = rect.height || 96;
       const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#0b3a78';
-
+      ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a';
       let drawing = false;
       const getPos = (e) => {
         const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - r.left, y: clientY - r.top };
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
       };
       const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
       const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-      const end = () => {
-        if (!drawing) return;
-        drawing = false;
-        issuerSignatureDataUrl = canvas.toDataURL('image/png');
-        renderPreview();
-      };
+      const end = () => { if (!drawing) return; drawing = false; issuerSignatureDataUrl = canvas.toDataURL('image/png'); renderPreview(); };
       canvas.onmousedown = start; canvas.onmousemove = move; canvas.onmouseup = end; canvas.onmouseleave = end;
       canvas.ontouchstart = start; canvas.ontouchmove = move; canvas.ontouchend = end;
     }
@@ -1745,37 +1616,12 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const imgObj = new Image();
-        imgObj.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = imgObj.width;
-          canvas.height = imgObj.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(imgObj, 0, 0);
-          try {
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const d = imgData.data;
-            for (let i = 0; i < d.length; i += 4) {
-              const r = d[i], g = d[i + 1], b = d[i + 2];
-              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              if (lum > 155) {
-                d[i + 3] = 0;
-              } else {
-                d[i] = Math.max(0, r * 0.78);
-                d[i + 1] = Math.max(0, g * 0.78);
-                d[i + 2] = Math.min(255, b * 1.12);
-              }
-            }
-            ctx.putImageData(imgData, 0, 0);
-          } catch (err) {}
-          issuerStampDataUrl = canvas.toDataURL('image/png');
-          const thumb = document.getElementById('stampPreviewThumb');
-          thumb.src = issuerStampDataUrl;
-          thumb.classList.remove('hidden');
-          document.getElementById('stampPlaceholder').classList.add('hidden');
-          renderPreview();
-        };
-        imgObj.src = ev.target.result;
+        issuerStampDataUrl = ev.target.result;
+        const thumb = document.getElementById('stampPreviewThumb');
+        thumb.src = issuerStampDataUrl;
+        thumb.classList.remove('hidden');
+        document.getElementById('stampPlaceholder').classList.add('hidden');
+        renderPreview();
       };
       reader.readAsDataURL(file);
     }
@@ -1789,26 +1635,22 @@
 
     async function toggleAccessModal() {
       const modal = document.getElementById('accessModal');
-      const isOpening = modal.classList.contains('hidden');
-      if (isOpening && currentUser && currentUser.role === 'ADMIN') {
+      if (modal.classList.contains('hidden') && currentUser && currentUser.role === 'ADMIN') {
         const res = await callAppsScript({ action: 'getUsers', adminEmail: currentUser.email });
-        if (res && res.ok && Array.isArray(res.users)) {
-          allowedUsers = res.users;
-        }
+        if (res && res.ok && Array.isArray(res.users)) allowedUsers = res.users;
       }
       renderAllowedUsersTable();
       modal.classList.toggle('hidden');
     }
 
     function renderAllowedUsersTable() {
-      const tbody = document.getElementById('allowedUsersTableBody');
-      tbody.innerHTML = allowedUsers.map((u, idx) => `
+      document.getElementById('allowedUsersTableBody').innerHTML = allowedUsers.map((u, idx) => `
         <tr class="border-b">
           <td class="p-2.5">${escapeHtml(u.email)}</td>
+          <td class="p-2.5 text-slate-600">${escapeHtml(u.department || 'Passenger Handling')}</td>
+          <td class="p-2.5 text-slate-600">${escapeHtml(u.rank || '-')}</td>
           <td class="p-2.5 font-semibold">${escapeHtml(u.role)}</td>
-          <td class="p-2.5 text-right">
-            ${u.role === 'ADMIN' ? '<span class="text-slate-400">Utama</span>' : `<button onclick="removeAllowedUser(${idx})" class="text-red-600 hover:underline font-medium">Buang</button>`}
-          </td>
+          <td class="p-2.5 text-right">${u.email === 'abdulfatah.ahmad@pos.com.my' ? '<span class="text-slate-400">Admin Utama</span>' : `<button onclick="removeAllowedUser(${idx})" class="text-slate-700 hover:underline font-medium">Buang</button>`}</td>
         </tr>
       `).join('');
     }
@@ -1816,16 +1658,11 @@
     async function addAllowedUser() {
       const email = (document.getElementById('newUserEmail').value || '').trim().toLowerCase();
       const password = (document.getElementById('newUserPassword').value || '').trim();
+      const department = document.getElementById('newUserDept').value || 'Passenger Handling';
+      const rank = document.getElementById('newUserRank').value || 'SUPERVISOR';
       const role = document.getElementById('newUserRole').value;
       if (!email.endsWith('@pos.com.my')) return;
-      const res = await callAppsScript({
-        action: 'addUser',
-        adminEmail: currentUser.email,
-        email,
-        role,
-        name: email.split('@')[0],
-        password
-      });
+      const res = await callAppsScript({ action: 'addUser', adminEmail: currentUser.email, email, role, rank, department, name: email.split('@')[0], password });
       if (res && res.ok && Array.isArray(res.users)) {
         allowedUsers = res.users;
         document.getElementById('newUserEmail').value = '';
@@ -1837,11 +1674,7 @@
     async function removeAllowedUser(idx) {
       const target = allowedUsers[idx];
       if (!target) return;
-      const res = await callAppsScript({
-        action: 'removeUser',
-        adminEmail: currentUser.email,
-        email: target.email
-      });
+      const res = await callAppsScript({ action: 'removeUser', adminEmail: currentUser.email, email: target.email });
       if (res && res.ok && Array.isArray(res.users)) {
         allowedUsers = res.users;
         renderAllowedUsersTable();
@@ -1869,10 +1702,7 @@
       let savedOk = false;
       if (APPS_SCRIPT_URL && currentUser) {
         const res = await callAppsScript({ action: 'saveRecord', record, userEmail: currentUser.email });
-        if (res && res.ok) {
-          savedOk = true;
-          await loadRecordsFromSheet();
-        }
+        if (res && res.ok) { savedOk = true; await loadRecordsFromSheet(); }
       }
       if (!savedOk) {
         caseRecords.unshift(record);
@@ -1880,40 +1710,26 @@
         document.getElementById('totalRecordsText').textContent = caseRecords.length;
         renderRecordsTable();
       }
-      let toast = document.getElementById('saveToast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'saveToast';
-        toast.className = 'no-print fixed bottom-5 right-5 z-[120] bg-emerald-600 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl transition';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = fromStaff ? 'Jawapan & rekod berjaya dihantar dan disimpan!' : 'Rekod surat berjaya disimpan!';
-      toast.style.opacity = '1';
-      setTimeout(() => { toast.style.opacity = '0'; }, 3000);
     }
 
     function renderRecordsTable() {
       const tbody = document.getElementById('recordsTableBody');
       if (!caseRecords.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada rekod disimpan. Klik "Simpan Rekod" untuk menambah kes.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada rekod disimpan.</td></tr>`;
         return;
       }
       tbody.innerHTML = caseRecords.map((r, idx) => `
         <tr class="border-b hover:bg-slate-50">
           <td class="p-2.5">${escapeHtml(r.date)}</td>
-          <td class="p-2.5 font-semibold text-[#0b3a78]">${escapeHtml(r.ref)}${r.linkedRef ? `<div class="text-[10px] font-normal text-slate-500">Link: ${escapeHtml(r.linkedRef)}</div>` : ''}</td>
+          <td class="p-2.5 font-semibold text-slate-900">${escapeHtml(r.ref)}</td>
           <td class="p-2.5 font-bold">${escapeHtml(r.type)}</td>
           <td class="p-2.5">${escapeHtml(r.name)}</td>
           <td class="p-2.5">${escapeHtml(r.staffNo)}</td>
           <td class="p-2.5">${escapeHtml(r.misconducts)}</td>
-          <td class="p-2.5">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${String(r.status).toLowerCase().includes('dijawab') ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-              ${escapeHtml(r.status)}
-            </span>
-          </td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(r.status)}</span></td>
           <td class="p-2.5 text-right whitespace-nowrap space-x-1">
-            <button type="button" onclick="issueFollowUpFromRecord(${idx}, 'WL')" class="px-2 py-1 text-[10px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded">→ WL</button>
-            <button type="button" onclick="issueFollowUpFromRecord(${idx}, 'RL')" class="px-2 py-1 text-[10px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 rounded">→ RL</button>
+            <button type="button" onclick="issueFollowUpFromRecord(${idx}, 'WL')" class="px-2 py-1 text-[10px] font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded">→ WL</button>
+            <button type="button" onclick="issueFollowUpFromRecord(${idx}, 'RL')" class="px-2 py-1 text-[10px] font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded">→ RL</button>
           </td>
         </tr>
       `).join('');
@@ -1922,11 +1738,8 @@
     function exportRecordsCSV() {
       if (!caseRecords.length) return;
       const headers = ['Tarikh', 'No Rujukan', 'Jenis', 'Nama Pekerja', 'Staff No', 'Jabatan', 'Kesalahan', 'Status', 'Jawapan Staf'];
-      const rows = caseRecords.map(r => [
-        r.date, r.ref, r.type, r.name, r.staffNo, r.department, r.misconducts, r.status, (r.reply || '').replace(/\n/g, ' ')
-      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const rows = caseRecords.map(r => [r.date, r.ref, r.type, r.name, r.staffNo, r.department, r.misconducts, r.status, (r.reply || '').replace(/\n/g, ' ')].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = 'Rekod_Kes_Tatatertib_POS_Aviation.csv';
@@ -1942,7 +1755,6 @@
       renderPreview();
       setupIssuerSignatureCanvas();
 
-      // Semak jika staf buka pautan khas (?ref=...) — terus masuk Mod Staff tanpa login
       try {
         const params = new URLSearchParams(window.location.search);
         const approveParam = params.get('approve');
@@ -1961,12 +1773,7 @@
             document.getElementById('inputDepartment').value = rec.department || '';
             if (rec.reply) document.getElementById('staffExplanation').value = rec.reply;
             renderPreview();
-            document.getElementById('approverCaseDetails').innerHTML = `
-              <div><strong>No. Rujukan SCL:</strong> ${escapeHtml(rec.ref)}</div>
-              <div><strong>Nama Pekerja:</strong> ${escapeHtml(rec.name)} (${escapeHtml(rec.staffNo)})</div>
-              <div><strong>Jabatan:</strong> ${escapeHtml(rec.department)}</div>
-              <div><strong>Dimohon:</strong> ${escapeHtml(pendingApprovalType === 'WL' ? 'Warning Letter (WL)' : 'Reminder Letter (RL)')}</div>
-            `;
+            document.getElementById('approverCaseDetails').innerHTML = `<div><strong>No. Rujukan SCL:</strong> ${escapeHtml(rec.ref)}</div><div><strong>Nama Pekerja:</strong> ${escapeHtml(rec.name)} (${escapeHtml(rec.staffNo)})</div><div><strong>Jabatan:</strong> ${escapeHtml(rec.department)}</div><div><strong>Dimohon:</strong> ${escapeHtml(pendingApprovalType)}</div>`;
             document.getElementById('approverModal').classList.remove('hidden');
           }
           return;
@@ -1988,13 +1795,11 @@
             renderPreview();
           }
           if (!isStaffMode) toggleStaffMode();
-          const btnToggle = document.getElementById('btnToggleStaffMode');
-          if (btnToggle) btnToggle.classList.add('hidden');
+          document.getElementById('btnToggleStaffMode')?.classList.add('hidden');
           return;
         }
       } catch (e) {}
 
-      // Auto-login jika pengguna sudah tanda "Ingat peranti ini"
       try {
         const saved = localStorage.getItem('pos_aviation_remembered_user');
         if (saved) {
