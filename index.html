@@ -1412,6 +1412,7 @@
       currentUser = result.user;
       if (remember && !currentUser.mustChangePassword) {
         localStorage.setItem('pos_aviation_remembered_user', JSON.stringify(currentUser));
+        localStorage.setItem('pos_aviation_biometric_user', JSON.stringify(currentUser));
       } else {
         localStorage.removeItem('pos_aviation_remembered_user');
       }
@@ -1440,12 +1441,19 @@
       }
       currentUser.mustChangePassword = false;
       localStorage.setItem('pos_aviation_remembered_user', JSON.stringify(currentUser));
+      localStorage.setItem('pos_aviation_biometric_user', JSON.stringify(currentUser));
       document.getElementById('changePasswordModal').classList.add('hidden');
     }
 
     async function handleBiometricLogin() {
-      const saved = localStorage.getItem('pos_aviation_remembered_user');
-      if (!saved || !window.PublicKeyCredential) return;
+      const err = document.getElementById('loginError');
+      const saved = localStorage.getItem('pos_aviation_biometric_user') || localStorage.getItem('pos_aviation_remembered_user');
+      if (!saved) {
+        err.textContent = 'Sila log masuk menggunakan emel & kata laluan sekurang-kurangnya sekali dahulu untuk mengaktifkan biometrik pada peranti ini.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
       currentUser = JSON.parse(saved);
       applyLoggedInSession(currentUser);
     }
