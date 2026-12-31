@@ -1445,6 +1445,15 @@
       document.getElementById('changePasswordModal').classList.add('hidden');
     }
 
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('pos_aviation_remembered_user');
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('currentUserBadge').textContent = 'Belum log masuk';
+    }
+
     async function handleBiometricLogin() {
       const err = document.getElementById('loginError');
       const saved = localStorage.getItem('pos_aviation_biometric_user') || localStorage.getItem('pos_aviation_remembered_user');
